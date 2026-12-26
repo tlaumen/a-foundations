@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "a-foundations"
+dynamic = ["version"]
+description = "Funderingspalen: draagkracht volgens NEN 9997-1 (Koppejan) en horizontaal belaste palen"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Tom Laumen" }]
+maintainers = [{ name = "ARI.engineer" }]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+keywords = ["geotechniek", "funderingen", "drukpalen", "horizontaal belaste palen", "Brinch Hansen", "NEN 9997-1", "Koppejan", "CPT", "GEF", "BRO"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Dutch",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.24", "pydantic>=2.7", "pygef>=0.14.1", "polars>=1"]
+
+[project.urls]
+Homepage = "https://ari.engineer"
+Repository = "https://github.com/tlaumen/a-foundations"
+Documentation = "https://github.com/tlaumen/a-foundations/tree/main/docs"
+Changelog = "https://github.com/tlaumen/a-foundations/blob/main/CHANGELOG.md"
+Issues = "https://github.com/tlaumen/a-foundations/issues"
+
+[project.optional-dependencies]
+geolib = ["d-geolib>=2.9.1"]
+plot = ["matplotlib>=3.9"]
+test = ["pytest>=8", "matplotlib>=3.9", "fastapi", "httpx", "python-multipart"]
+
+[tool.hatch.version]
+path = "src/a_foundations/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/a_foundations"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/voorbeelden", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests/druk", "tests/horizontaal"]

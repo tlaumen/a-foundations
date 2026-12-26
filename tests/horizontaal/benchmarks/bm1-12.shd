@@ -1,0 +1,1737 @@
+DUMP FILE FOR D-SHEET PILING
+==============================================================================
+COMPANY    :    
+
+DATE       : 11/07/2024
+TIME       : 08:24:45
+FILENAME   : C:\Deltares\D-Sheet Piling\Benchmarks\bm1-12.shd
+CREATED BY : D-Sheet Piling version 24.1.1.1735
+==========================    BEGINNING OF DATA     ==========================
+[DUMPFILE]
+[INPUT DATA]
+[VERSION]
+Soil=1012
+D-Sheet Piling=1034
+[END OF VERSION]
+
+[VERSION EXTERNALS]
+DGSCPTipCalc.dll=21.3.1.35380
+DGSCPTipUI.dll=21.3.1.35380
+[END OF VERSION EXTERNALS]
+
+[SOIL COLLECTION]
+    3 = number of items
+[SOIL]
+Clay 1
+SoilColor=9764853
+SoilSoilType=3
+SoilGrainType=0
+SoilGamDry=15.00
+SoilGamWet=15.00
+SoilRelativeDensity=72.5
+SoilEModMenard=2000.00
+SoilCohesion=10.00
+SoilPhi=20.00
+SoilDelta=0.00
+SoilIsDeltaAngleAutomaticallyCalculated=0
+SoilOCR=1.00
+SoilPermeabKx=1.00000E-03
+SoilStdCohesion=0.00
+SoilStdPhi=0.00
+SoilDistCohesion=3
+SoilDistPhi=3
+SoilLa=0.00
+SoilLn=0.00
+SoilLp=5.00
+SoilUseMenard=0
+SoilUseBrinchHansen=1
+SoilShellFactor=1.00
+SoilLambdaType=1
+SoilLam1=50
+SoilLam2=80
+SoilLam3=90
+SoilKb0=1.00000E+04
+SoilKb1=1.00000E+02
+SoilKb2=1.00000E+04
+SoilKb3=1.00000E+04
+SoilKb4=1.00000E+04
+SoilKo0=1.00000E+04
+SoilKo1=1.00000E+02
+SoilKo2=1.00000E+04
+SoilKo3=1.00000E+04
+SoilKo4=1.00000E+04
+SoilCurKb1=2.00000E+03
+SoilCurKb2=8.00000E+02
+SoilCurKb3=5.00000E+02
+SoilCurKo1=2.00000E+03
+SoilCurKo2=8.00000E+02
+SoilCurKo3=5.00000E+02
+SoilHorizontalBehaviourType=2
+SoilElasticity=1.00000E+03
+SoilDefaultElasticity=1
+[END OF SOIL]
+[SOIL]
+Sand
+SoilColor=5953498
+SoilSoilType=1
+SoilGrainType=0
+SoilGamDry=18.00
+SoilGamWet=20.00
+SoilRelativeDensity=72.5
+SoilEModMenard=2000.00
+SoilCohesion=0.00
+SoilPhi=32.00
+SoilDelta=0.00
+SoilIsDeltaAngleAutomaticallyCalculated=0
+SoilOCR=1.00
+SoilPermeabKx=1.00000E-03
+SoilStdCohesion=0.00
+SoilStdPhi=0.00
+SoilDistCohesion=3
+SoilDistPhi=3
+SoilLa=0.00
+SoilLn=0.00
+SoilLp=5.00
+SoilUseMenard=0
+SoilUseBrinchHansen=1
+SoilShellFactor=1.00
+SoilLambdaType=1
+SoilLam1=50
+SoilLam2=80
+SoilLam3=90
+SoilKb0=1.00000E+04
+SoilKb1=1.00000E+02
+SoilKb2=1.00000E+04
+SoilKb3=1.00000E+04
+SoilKb4=1.00000E+04
+SoilKo0=1.00000E+04
+SoilKo1=1.00000E+02
+SoilKo2=1.00000E+04
+SoilKo3=1.00000E+04
+SoilKo4=1.00000E+04
+SoilCurKb1=2.00000E+03
+SoilCurKb2=8.00000E+02
+SoilCurKb3=5.00000E+02
+SoilCurKo1=2.00000E+03
+SoilCurKo2=8.00000E+02
+SoilCurKo3=5.00000E+02
+SoilHorizontalBehaviourType=2
+SoilElasticity=1.00000E+03
+SoilDefaultElasticity=1
+[END OF SOIL]
+[SOIL]
+Clay 2
+SoilColor=10944420
+SoilSoilType=3
+SoilGrainType=0
+SoilGamDry=15.00
+SoilGamWet=15.00
+SoilRelativeDensity=72.5
+SoilEModMenard=2000.00
+SoilCohesion=20.00
+SoilPhi=25.00
+SoilDelta=0.00
+SoilIsDeltaAngleAutomaticallyCalculated=0
+SoilOCR=1.00
+SoilPermeabKx=1.00000E-03
+SoilStdCohesion=0.00
+SoilStdPhi=0.00
+SoilDistCohesion=3
+SoilDistPhi=3
+SoilLa=0.00
+SoilLn=0.00
+SoilLp=5.00
+SoilUseMenard=0
+SoilUseBrinchHansen=1
+SoilShellFactor=1.00
+SoilLambdaType=1
+SoilLam1=50
+SoilLam2=80
+SoilLam3=90
+SoilKb0=1.00000E+04
+SoilKb1=1.00000E+02
+SoilKb2=1.00000E+04
+SoilKb3=1.00000E+04
+SoilKb4=1.00000E+04
+SoilKo0=1.00000E+04
+SoilKo1=1.00000E+02
+SoilKo2=1.00000E+04
+SoilKo3=1.00000E+04
+SoilKo4=1.00000E+04
+SoilCurKb1=2.00000E+03
+SoilCurKb2=8.00000E+02
+SoilCurKb3=5.00000E+02
+SoilCurKo1=2.00000E+03
+SoilCurKo2=8.00000E+02
+SoilCurKo3=5.00000E+02
+SoilHorizontalBehaviourType=2
+SoilElasticity=1.00000E+03
+SoilDefaultElasticity=1
+[END OF SOIL]
+[END OF SOIL COLLECTION]
+
+[RUN IDENTIFICATION]
+Benchmark D-Sheet Piling bm1-12
+Passive earth pressure coefficients and adapted
+cohesion according to Brinch-Hansen
+[END OF RUN IDENTIFICATION]
+
+[MODEL]
+1 : Single pile
+2 : Mixed
+0 : Verification = FALSE
+0 : Pile loaded by forces
+0 : Pile loaded by user defined soil displacements
+0 : Probabilistic = FALSE
+1 : Check vertical balance = TRUE
+0 : Trildens calculation = FALSE
+0 : Diepwand calculation = FALSE
+1 : Elastic calculation = TRUE
+0 : Wooden sheet piling = FALSE
+[END OF MODEL]
+
+[CPT LIST]
+Count=0
+[END OF CPT LIST]
+
+[SHEET PILING]
+0
+      0.00 Level top sheet piling
+      5.00 Length
+  1 Number of elements
+[SHEET PILING ELEMENT]
+Pile
+SheetPilingElementMaterialType=1
+SheetPilingElementEI=1.000000E+09
+SheetPilingElementWidth=0.60
+SheetPilingElementLevel=-5.00
+SheetPilingElementHeight=400
+SheetPilingPileWidth=1.00
+SheetPilingElementSectionArea=170
+SheetPilingElementResistingMoment=0
+SheetPilingElementReductionFactorEI=1.00
+SheetPilingElementNote=
+SheetPilingElementMaxCharacteristicMoment=0.00
+SheetPilingElementMaxPlasticCharacteristicMoment=0.00
+SheetPilingElementKMod=1.00
+SheetPilingElementMaterialFactor=1.00
+sSheetPilingElementReductionFactorMaxMoment=1.00
+DiaphragmWallIsSymmetric=0
+DiaphragmWallPosEIElastoPlastic1=2.000000E+04
+DiaphragmWallNegEIElastoPlastic1=2.000000E+04
+DiaphragmWallPosMomElastic=0.00
+DiaphragmWallNegMomElastic=0.00
+DiaphragmWallPosMomPlastic=0.00
+DiaphragmWallNegMomPlastic=0.00
+DiaphragmWallPosEIElastoPlastic2=2.000000E+04
+DiaphragmWallPosMomElastoPlastic=0.00
+DiaphragmWallNegEIElastoPlastic2=2.000000E+04
+DiaphragmWallNegMomElastoPlastic=0.00
+WoodenSheetPilingElementE=1.000000E+05
+WoodenSheetPilingElementCharacFlexuralStrength=0.00
+WoodenSheetPilingElementKSys=1.15
+WoodenSheetPilingElementKDef=1.00
+WoodenSheetPilingElementPsi2Eff=1.00
+WoodenSheetPilingElementMaterialFactor=1.30
+WoodenSheetPilingElementKModFShort=0.65
+WoodenSheetPilingElementKModFLong=0.50
+WoodenSheetPilingElementKModE=0.80
+[END OF SHEET PILING ELEMENT]
+[END OF SHEET PILING]
+
+[COMBINED WALL]
+CombinedWallAreNeutralAxesOfPilesAndSheetPilesCoinciding=1
+CombinedWallDistanceBetweenNeutralAxisPilesAndSystemBoundary=0.000
+CombinedWallDistanceBetweenNeutralAxisSheetPilesAndSystemBoundary=0.000
+CombinedWallDistanceBetweenPlasticNeutralAxisPilesAndSystemBoundary=0.000
+CombinedWallDistanceBetweenPlasticNeutralAxisSheetPilesAndSystemBoundary=0.000
+CombinedWallPilesName=
+CombinedWallPilesMaterialType=1
+CombinedWallPilesBottomLevel=0.00
+CombinedWallPilesEI=1.0000E+05
+CombinedWallPilesWidth=1.00
+CombinedWallPilesMaxMoment=0.00
+CombinedWallPilesMaxPlasticMoment=0.00
+CombinedWallPilesElasticSectionModulus=0.00
+CombinedWallPilesPlasticSectionModulus=0.00
+CombinedWallPilesYieldStrength=0.00
+CombinedWallPilesSectionArea=0.00
+CombinedWallSheetPilesName=
+CombinedWallSheetPilesMaterialType=1
+CombinedWallSheetPilesBottomLevel=0.00
+CombinedWallSheetPilesEI=1.0000E+05
+CombinedWallSheetPilesWidth=1.00
+CombinedWallSheetPilesHeight=1.00
+CombinedWallSheetPilesYieldStrength=0.00
+CombinedWallSheetPilesSectionArea=0.00
+CombinedWallNumberOfSheetPiles=3
+[END OF COMBINED WALL]
+
+[VERTICAL BALANCE]
+SheetPilingQcRep=0.000
+SheetPilingXi=1.33
+[END OF VERTICAL BALANCE]
+
+[SETTLEMENT BY VIBRATION PARAMS]
+SheetPilingNumberOfPilesDrilled=2
+[END OF SETTLEMENT BY VIBRATION PARAMS]
+
+[HORIZONTAL LINE LOADS]
+  1 Number of horizontal line loads 
+ Nr      Level      Value  Permanent Favourable Name
+  1      -2.50     300.00      0          0     Load = 300 kN
+
+[END OF HORIZONTAL LINE LOADS]
+
+[WATER]
+ 10.00  Unit weight of water
+[END OF WATER]
+
+[SOIL PROFILES]
+  1 Number of spring characteristics curves
+  0 1/0 : Yes/No Unloading curve
+  0 1/0 : Yes/No Use Cur values
+
+  1 Number of soil profiles 
+New Profile
+       0.000 X coordinate
+       0.000 Y coordinate
+
+  3 Number of soil layers per soil profile
+ Nr      Level   Wosp Top  Wosp Bott Material Name
+  1       0.00       0.00       0.00 Clay 1
+  2      -2.00       0.00       0.00 Sand
+  3      -3.50       0.00       0.00 Clay 2
+
+[END OF SOIL PROFILES]
+
+[SURFACES]
+  1 Number of surfaces 
+  1     1 New Surface
+0.00  Standard deviation
+  2  Distribution type
+ Nr     X-coord     Value
+  1       0.00       0.00
+
+[END OF SURFACES]
+
+[WATERLEVELS]
+  1 Number of Waterlevels 
+  3 Number of Data per Waterlevel 
+Level 0,5 m
+      0.00
+      0.00
+         2
+
+[END OF WATERLEVELS]
+
+[CONSTRUCTION STAGES]
+  1 Number of Construction stages 
+New Stage
+         1          1 Method Left: Ka, Ko, Kp  Method Right: Ka, Ko, Kp  
+New Surface
+New Surface
+Level 0,5 m
+Level 0,5 m
+New Profile
+New Profile
+     0.000             Displacement top sheet piling
+         0             Use top displacement
+         0              Anchors present in stage
+         0              Struts present in stage
+         0              Spring supports present in stage
+         0              Rigid supports present in stage
+         0              Uniform loads in stage
+         0          0   Surcharge loads in stage
+         1              Horizontal line loads in stage
+         1 Load = 300 kN
+         0              Moments in stage
+         0              Normal forces in stage
+         0              Passive side overrule
+
+[END OF CONSTRUCTION STAGES]
+
+[CALCULATION OPTIONS PER STAGE]
+1 = number of items
+[STAGE]
+StagePartialFactorSetCUR=-1
+StageVerify=0
+StageAnchorFactor=1.000
+StagePartialFactorSetEC7NADNL=1
+StageRiskClassEC7NADBE=1
+StageVerifyEC7NADNL=0
+StageAnchorFactorEC7NADNL=1.000
+StageVerifyEC7NADBE=0
+[END OF STAGE]
+[END OF CALCULATION OPTIONS PER STAGE]
+
+[CALCULATION OPTIONS]
+CalcFirstStageInitial=0
+CalcMinorNodesOn=1
+CalcReduceDeltas=1
+InputCalculationType=0
+IsVibrationCalculation=0
+AllowableAnchorForceCalculationType=0
+CalcAutoLambdasOn=1
+DesignStage=0
+DesignPileLengthFrom=0.00
+DesignPileLengthTo=0.00
+DesignPileLengthDecrement=0.00
+DesignPileLengthNew=1
+DesignType=0
+DesignEuroCodePartialFactorSet=0
+DesignPartialFactorSetEC7NADNL=1
+DesignEC7NLMethod=0
+DesignEC7BEPartialFactorSet=2
+DesignEC7BEMethod=0
+DesignPartialFactorSet=0
+DesignCURMethod=0
+VerifyType=0
+EuroCodePartialFactorSet=0
+EuroCodeOverallStability=0
+EC7NLMethod=0
+EC7NLOverallPartialFactorSet=1
+EC7NLOverallAnchorFactor=1.000
+EC7NADNLOverallStability=0
+EC7NLAssessmentType=0
+EC7BEOverallStability=0
+EC7BEMethod=0
+EC7BEOverallRiskClass=1
+CURMethod=0
+CUROverallPartialFactorSet=0
+CUROverallAnchorFactor=1.000
+CUROverallStability=0
+CURAnchorForceStage=0
+CURStabilityStage=0
+OverallStabilityType=0
+StabilityExport=0
+StabilityEuroCodePartialFactorSet=0
+StabilityEC7NLPartialFactorSet=1
+OverallStabilityEC7BEPartialFactorSet=2
+StabilityCURPartialFactorSet=0
+[PARTIAL FACTORS EUROCODE DA1 SET1]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.350
+EffectFactorVarUnfav=1.111
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.000
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.000
+OverallStabilityFactorTgPhi=1.000
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.000
+[END OF PARTIAL FACTORS EUROCODE DA1 SET1]
+[PARTIAL FACTORS EUROCODE DA1 SET2]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.300
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.250
+MaterialFactorTgPhi=1.250
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.250
+OverallStabilityFactorTgPhi=1.250
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.300
+[END OF PARTIAL FACTORS EUROCODE DA1 SET2]
+[PARTIAL FACTORS EUROCODE DA2]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.350
+EffectFactorVarUnfav=1.111
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.000
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.400
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.000
+OverallStabilityFactorTgPhi=1.000
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.100
+[END OF PARTIAL FACTORS EUROCODE DA2]
+[PARTIAL FACTORS EUROCODE DA3]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.300
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=0.000
+ConstructLoadFactorPermUnfavCalc=1.350
+ConstructLoadFactorVarUnfavCalc=1.500
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.250
+MaterialFactorTgPhi=1.250
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.250
+OverallStabilityFactorTgPhi=1.250
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.000
+[END OF PARTIAL FACTORS EUROCODE DA3]
+[PARTIAL FACTORS EC7 NL 0]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=0.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.050
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.15
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=0.900
+OverallStabilityFactorCohesion=1.300
+OverallStabilityFactorTgPhi=1.200
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.200
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS EC7 NL 0]
+[PARTIAL FACTORS EC7 NL 1]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=0.900
+ConstructLoadFactorVarFav=0.000
+ConstructLoadFactorPermUnfavCalc=1.215
+ConstructLoadFactorVarUnfavCalc=1.350
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.150
+MaterialFactorTgPhi=1.150
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.20
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.300
+OverallStabilityFactorTgPhi=1.200
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.200
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS EC7 NL 1]
+[PARTIAL FACTORS EC7 NL 2]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.100
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=0.900
+ConstructLoadFactorVarFav=0.000
+ConstructLoadFactorPermUnfavCalc=1.350
+ConstructLoadFactorVarUnfavCalc=1.500
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.250
+MaterialFactorTgPhi=1.175
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.25
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.450
+OverallStabilityFactorTgPhi=1.250
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.200
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS EC7 NL 2]
+[PARTIAL FACTORS EC7 NL 3]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.250
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=0.900
+ConstructLoadFactorVarFav=0.000
+ConstructLoadFactorPermUnfavCalc=1.485
+ConstructLoadFactorVarUnfavCalc=1.650
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.400
+MaterialFactorTgPhi=1.200
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.25
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.600
+OverallStabilityFactorTgPhi=1.300
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.350
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS EC7 NL 3]
+[PARTIAL FACTORS EC7 BE 1 SET1]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.200
+EffectFactorVarUnfav=1.083
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.000
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=0.00
+GeometryMaxIncRetainingHeight=0.00
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.000
+OverallStabilityFactorTgPhi=1.000
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.000
+[END OF PARTIAL FACTORS EC7 BE 1 SET1]
+[PARTIAL FACTORS EC7 BE 1 SET2]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.100
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.100
+MaterialFactorTgPhi=1.100
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.30
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.100
+OverallStabilityFactorTgPhi=1.100
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.300
+[END OF PARTIAL FACTORS EC7 BE 1 SET2]
+[PARTIAL FACTORS EC7 BE 2 SET1]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.350
+EffectFactorVarUnfav=1.111
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.000
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=0.00
+GeometryMaxIncRetainingHeight=0.00
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.000
+OverallStabilityFactorTgPhi=1.000
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.000
+[END OF PARTIAL FACTORS EC7 BE 2 SET1]
+[PARTIAL FACTORS EC7 BE 2 SET2]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.100
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.250
+MaterialFactorTgPhi=1.250
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.30
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.250
+OverallStabilityFactorTgPhi=1.250
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.300
+[END OF PARTIAL FACTORS EC7 BE 2 SET2]
+[PARTIAL FACTORS EC7 BE 3 SET1]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.500
+EffectFactorVarUnfav=1.200
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.000
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=0.00
+GeometryMaxIncRetainingHeight=0.00
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.000
+OverallStabilityFactorTgPhi=1.000
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.000
+[END OF PARTIAL FACTORS EC7 BE 3 SET1]
+[PARTIAL FACTORS EC7 BE 3 SET2]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.200
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.400
+MaterialFactorTgPhi=1.400
+MaterialFactorSubgradeReaction=1.000
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=10.00
+GeometryMaxIncRetainingHeight=0.50
+GeometryIncRetainingHeightDry=0.30
+GeometryDeltaPassiveSurfaceLevel=0.00
+GeometryDeltaPassivePhreaticLine=0.00
+GeometryDeltaActivePhreaticLine=0.00
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.400
+OverallStabilityFactorTgPhi=1.400
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.300
+[END OF PARTIAL FACTORS EC7 BE 3 SET2]
+[PARTIAL FACTORS CUR I]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.050
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=0.00
+GeometryMaxIncRetainingHeight=0.00
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.20
+GeometryDeltaPassivePhreaticLine=0.15
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=0.900
+OverallStabilityFactorCohesion=1.500
+OverallStabilityFactorTgPhi=1.200
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS CUR I]
+[PARTIAL FACTORS CUR II]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.000
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.000
+MaterialFactorTgPhi=1.150
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=0.00
+GeometryMaxIncRetainingHeight=0.00
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.30
+GeometryDeltaPassivePhreaticLine=0.20
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=1.000
+OverallStabilityFactorCohesion=1.500
+OverallStabilityFactorTgPhi=1.200
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS CUR II]
+[PARTIAL FACTORS CUR III]
+LoadFactorPermUnfav=1.000
+LoadFactorPermFav=1.000
+LoadFactorVarUnfav=1.250
+LoadFactorVarFav=0.000
+ConstructLoadFactorPermFav=1.000
+ConstructLoadFactorVarFav=1.000
+ConstructLoadFactorPermUnfavCalc=1.000
+ConstructLoadFactorVarUnfavCalc=1.000
+EffectFactor=1.000
+EffectFactorVarUnfav=1.000
+MaterialFactorCohesion=1.100
+MaterialFactorTgPhi=1.200
+MaterialFactorSubgradeReaction=1.300
+ResistanceFactor=1.000
+GeometryIncRetainingHeight=0.00
+GeometryMaxIncRetainingHeight=0.00
+GeometryIncRetainingHeightDry=0.00
+GeometryDeltaPassiveSurfaceLevel=0.35
+GeometryDeltaPassivePhreaticLine=0.25
+GeometryDeltaActivePhreaticLine=0.05
+OverallStabilityFactorDrivingMoment=1.100
+OverallStabilityFactorCohesion=1.500
+OverallStabilityFactorTgPhi=1.200
+OverallStabilityFactorUnitWeight=1.000
+FactorRepValuesMDPmax=1.000
+VerticalBalanceGammaMb=1.200
+[END OF PARTIAL FACTORS CUR III]
+[END OF CALCULATION OPTIONS]
+
+[PROBABILISTIC CALCULATION OPTIONS]
+ZFunctionType=0
+ZFunctionMobilisation=100.00
+ZFunctionMoment=0.00
+ZFunctionAnchorForce=0.00
+ZFunctionAnchor=-1
+[END OF PROBABILISTIC CALCULATION OPTIONS]
+
+[PROBABILISTIC CONTROL PARAMETERS]
+IterationFactor=1.000
+IterationNumber=15
+CriteriaLimit1=0.010000
+CriteriaLimit2=0.010000
+ReliabilityStage=0
+[END OF PROBABILISTIC CONTROL PARAMETERS]
+
+[END OF INPUT DATA]
+[OUTPUT DATA]
+[CALCULATION TYPE]
+Standard
+[END OF CALCULATION TYPE]
+[SHEET PILE ELEMENTS]
+[TABLE]
+DataCount=1
+[COLUMN INDICATION]
+Elastic stiffness EI including reduction factor
+Stiffness EI 2nd branch positive of M-Kappa diagram
+Stiffness EI 2nd branch negative of M-Kappa diagram
+Stiffness EI 3rd branch positive of M-Kappa diagram
+Stiffness EI 3rd branch negative of M-Kappa diagram
+Maximum allowed elastic moment including reduction factor
+Maximum allowed plastic moment including reduction factor
+Start co-ordinate
+End co-ordinate
+Reduction factor on EI
+Reduction factor on moment
+Maximum allowed moment short term wooden pile
+Maximum allowed moment long term wooden pile
+Wooden height factor
+Stiffness EI at SLS for wooden sheet pile
+Stiffness EI at ULS for wooden sheet pile
+Explanation of reduction
+[END OF COLUMN INDICATION]
+[DATA]
+ 1000000000.00000  20000.00000  20000.00000  20000.00000  20000.00000   0.000   0.000      0.00     -5.00  1.00  1.00   0.000   0.000   0.822    213.33333    426.66667 '-'
+[END OF DATA]
+[END OF TABLE]
+[END OF SHEET PILE ELEMENTS]
+[POINTS ON SHEETPILE]
+[TABLE]
+DataCount=144
+[COLUMN INDICATION]
+Depth
+[END OF COLUMN INDICATION]
+[DATA]
+     0.00000
+    -0.04444
+    -0.08889
+    -0.13333
+    -0.17778
+    -0.22222
+    -0.22222
+    -0.26667
+    -0.31111
+    -0.35556
+    -0.40000
+    -0.44444
+    -0.44444
+    -0.48889
+    -0.53333
+    -0.57778
+    -0.62222
+    -0.66667
+    -0.66667
+    -0.71111
+    -0.75556
+    -0.80000
+    -0.84444
+    -0.88889
+    -0.88889
+    -0.93333
+    -0.97778
+    -1.02222
+    -1.06667
+    -1.11111
+    -1.11111
+    -1.15556
+    -1.20000
+    -1.24444
+    -1.28889
+    -1.33333
+    -1.33333
+    -1.37778
+    -1.42222
+    -1.46667
+    -1.51111
+    -1.55556
+    -1.55556
+    -1.60000
+    -1.64444
+    -1.68889
+    -1.73333
+    -1.77778
+    -1.77778
+    -1.82222
+    -1.86667
+    -1.91111
+    -1.95556
+    -2.00000
+    -2.00000
+    -2.03333
+    -2.06667
+    -2.10000
+    -2.13333
+    -2.16667
+    -2.16667
+    -2.20000
+    -2.23333
+    -2.26667
+    -2.30000
+    -2.33333
+    -2.33333
+    -2.36667
+    -2.40000
+    -2.43333
+    -2.46667
+    -2.50000
+    -2.50000
+    -2.54000
+    -2.58000
+    -2.62000
+    -2.66000
+    -2.70000
+    -2.70000
+    -2.74000
+    -2.78000
+    -2.82000
+    -2.86000
+    -2.90000
+    -2.90000
+    -2.94000
+    -2.98000
+    -3.02000
+    -3.06000
+    -3.10000
+    -3.10000
+    -3.14000
+    -3.18000
+    -3.22000
+    -3.26000
+    -3.30000
+    -3.30000
+    -3.34000
+    -3.38000
+    -3.42000
+    -3.46000
+    -3.50000
+    -3.50000
+    -3.54286
+    -3.58571
+    -3.62857
+    -3.67143
+    -3.71429
+    -3.71429
+    -3.75714
+    -3.80000
+    -3.84286
+    -3.88571
+    -3.92857
+    -3.92857
+    -3.97143
+    -4.01429
+    -4.05714
+    -4.10000
+    -4.14286
+    -4.14286
+    -4.18571
+    -4.22857
+    -4.27143
+    -4.31429
+    -4.35714
+    -4.35714
+    -4.40000
+    -4.44286
+    -4.48571
+    -4.52857
+    -4.57143
+    -4.57143
+    -4.61429
+    -4.65714
+    -4.70000
+    -4.74286
+    -4.78571
+    -4.78571
+    -4.82857
+    -4.87143
+    -4.91429
+    -4.95714
+    -5.00000
+[END OF DATA]
+[END OF TABLE]
+[END OF POINTS ON SHEETPILE]
+[CONSTRUCTION STAGE]
+StageNumber=1
+CalculationStatus=0
+IterationCount=2
+PartialFactorSet=4
+[HORIZONTAL LINE LOAD DATA]
+[TABLE]
+DataCount=1
+[COLUMN INDICATION]
+Index
+Level
+Load
+Is permanent (0=false, 1=true)
+Is favorable (0=false, 1=true)
+[END OF COLUMN INDICATION]
+[DATA]
+    0        -2.50           500.00     1     0
+[END OF DATA]
+[END OF TABLE]
+[END OF HORIZONTAL LINE LOAD DATA]
+[MOMENTS FORCES DISPLACEMENTS]
+[TABLE]
+DataCount=144
+[COLUMN INDICATION]
+Moment
+Shear force
+Displacements
+[END OF COLUMN INDICATION]
+[DATA]
+     0.00003     -0.00035   1000.04143
+     0.05928      2.66643   1000.04081
+     0.23705      5.33320   1000.04019
+     0.53334      7.99998   1000.03957
+     0.94816     10.66675   1000.03894
+     1.48150     13.33352   1000.03832
+     1.48153     13.33324   1000.03832
+     2.13338     16.00001   1000.03770
+     2.90375     18.66677   1000.03708
+     3.79265     21.33354   1000.03646
+     4.80007     24.00030   1000.03584
+     5.92601     26.66706   1000.03522
+     5.92605     26.66669   1000.03522
+     7.17049     29.33345   1000.03460
+     8.53346     32.00021   1000.03397
+    10.01496     34.66696   1000.03335
+    11.61497     37.33372   1000.03273
+    13.33351     40.00047   1000.03211
+    13.33354     40.00026   1000.03211
+    15.17059     42.66701   1000.03149
+    17.12616     45.33376   1000.03087
+    19.20026     48.00051   1000.03024
+    21.39287     50.66726   1000.02962
+    23.70401     53.33400   1000.02900
+    23.70403     53.33353   1000.02900
+    26.13367     56.00027   1000.02838
+    28.68183     58.66701   1000.02776
+    31.34851     61.33375   1000.02714
+    34.13372     64.00049   1000.02651
+    37.03745     66.66723   1000.02589
+    37.03744     66.66729   1000.02589
+    40.05969     69.33402   1000.02527
+    43.20046     72.00076   1000.02465
+    46.45976     74.66749   1000.02403
+    49.83757     77.33422   1000.02340
+    53.33391     80.00095   1000.02278
+    53.33389     80.00048   1000.02278
+    56.94873     82.66721   1000.02216
+    60.68208     85.33393   1000.02154
+    64.53396     88.00066   1000.02091
+    68.50436     90.66738   1000.02029
+    72.59329     93.33410   1000.01967
+    72.59328     93.33391   1000.01967
+    76.80071     96.00063   1000.01904
+    81.12667     98.66735   1000.01842
+    85.57115    101.33406   1000.01780
+    90.13414    104.00078   1000.01717
+    94.81566    106.66749   1000.01655
+    94.81568    106.66695   1000.01655
+    99.61569    109.33366   1000.01593
+   104.53423    112.00037   1000.01530
+   109.57128    114.66708   1000.01468
+   114.72685    117.33378   1000.01405
+   120.00095    120.00049   1000.01343
+   120.00092    120.00077   1000.01343
+   124.03428    122.00079   1000.01296
+   128.13431    124.00082   1000.01249
+   132.30100    126.00084   1000.01202
+   136.53436    128.00087   1000.01155
+   140.83439    130.00089   1000.01108
+   140.83439    129.99820   1000.01108
+   145.20100    131.99822   1000.01061
+   149.63427    133.99824   1000.01014
+   154.13422    135.99826   1000.00967
+   158.70083    137.99828   1000.00920
+   163.33410    139.99830   1000.00873
+   163.33412    139.99662   1000.00873
+   168.03401    141.99664   1000.00826
+   172.80056    143.99666   1000.00779
+   177.63379    145.99667   1000.00732
+   182.53368    147.99669   1000.00685
+   187.50023    149.99670   1000.00638
+   187.50027   -150.00312   1000.00638
+   181.54814   -147.60311   1000.00582
+   175.69202   -145.20309   1000.00525
+   169.93190   -142.80308   1000.00468
+   164.26777   -140.40307   1000.00412
+   158.69965   -138.00306   1000.00355
+   158.69970   -138.00217   1000.00355
+   153.22761   -135.60216   1000.00298
+   147.85152   -133.20216   1000.00242
+   142.57144   -130.80215   1000.00185
+   137.38735   -128.40215   1000.00128
+   132.29927   -126.00215   1000.00071
+   132.29924   -126.00135   1000.00071
+   127.30718   -123.60135   1000.00014
+   122.41113   -121.20135    999.99958
+   117.61108   -118.80135    999.99901
+   112.90702   -116.40135    999.99844
+   108.29897   -114.00136    999.99787
+   108.29894   -114.00063    999.99787
+   103.78692   -111.60063    999.99730
+    99.37089   -109.20064    999.99673
+    95.05087   -106.80065    999.99616
+    90.82684   -104.40066    999.99559
+    86.69881   -102.00067    999.99502
+    86.69882   -102.00004    999.99502
+    82.66681    -99.60005    999.99445
+    78.73081    -97.20007    999.99388
+    74.89081    -94.80008    999.99331
+    71.14681    -92.40010    999.99274
+    67.49880    -90.00012    999.99217
+    67.49878    -89.99910    999.99217
+    63.69678    -87.42769    999.99156
+    60.00498    -84.85629    999.99095
+    56.42338    -82.28488    999.99034
+    52.95199    -79.71348    999.98973
+    49.59080    -77.14208    999.98912
+    49.59079    -77.14204    999.98912
+    46.33981    -74.57064    999.98850
+    43.19902    -71.99924    999.98789
+    40.16844    -69.42784    999.98728
+    37.24807    -66.85645    999.98667
+    34.43789    -64.28505    999.98606
+    34.43790    -64.28473    999.98606
+    31.73794    -61.71334    999.98544
+    29.14819    -59.14195    999.98483
+    26.66863    -56.57056    999.98422
+    24.29928    -53.99917    999.98361
+    22.04013    -51.42779    999.98300
+    22.04013    -51.42770    999.98300
+    19.89118    -48.85631    999.98238
+    17.85244    -46.28493    999.98177
+    15.92390    -43.71355    999.98116
+    14.10557    -41.14217    999.98055
+    12.39743    -38.57079    999.97993
+    12.39742    -38.57036    999.97993
+    10.79950    -35.99899    999.97932
+     9.31179    -33.42761    999.97871
+     7.93428    -30.85624    999.97810
+     6.66697    -28.28487    999.97748
+     5.50986    -25.71350    999.97687
+     5.50985    -25.71331    999.97687
+     4.46296    -23.14194    999.97626
+     3.52626    -20.57057    999.97565
+     2.69976    -17.99921    999.97503
+     1.98347    -15.42784    999.97442
+     1.37738    -12.85648    999.97381
+     1.37739    -12.85618    999.97381
+     0.88151    -10.28482    999.97320
+     0.49584     -7.71346    999.97258
+     0.22036     -5.14210    999.97197
+     0.05509     -2.57074    999.97136
+     0.00001      0.00061    999.97075
+[END OF DATA]
+[END OF TABLE]
+[END OF MOMENTS FORCES DISPLACEMENTS]
+[SIDE]
+Rightside
+[CALCULATION METHOD]
+Method Ka,K0,Kp
+[END OF CALCULATION METHOD]
+[WATER LEVEL]
+        0.00
+[END OF WATER LEVEL]
+[SURFACE]
+1 : Number of surface points
+        0.00         0.00
+[END OF SURFACE]
+[SOIL PROFILE FOR SINGLE PILE MODEL]
+New Profile
+[TABLE]
+DataCount=3
+[COLUMN INDICATION]
+Level top layer
+Excess pore top
+Excess pore bottom
+Unit weight dry
+Unit weight saturated
+Cohesion
+Youngs modulus Menard
+Angle of internal friction
+Coeff. of active earth pressure
+Coeff. of neutral earth pressure
+Coeff. of passive earth pressure
+Layer name
+[END OF COLUMN INDICATION]
+[DATA]
+     0.00    0.00    0.00   15.00   15.00         35.38      2000.00   20.00    0.00    0.00    3.09 'Clay 1'
+    -2.00    0.00    0.00   18.00   20.00          0.00      2000.00   32.00    0.00    0.00   10.65 'Sand'
+    -3.50    0.00    0.00   15.00   15.00        104.58      2000.00   25.00    0.00    0.00    6.62 'Clay 2'
+[END OF DATA]
+[END OF TABLE]
+[MULTILINEAR BRANCHES]
+1 : Number of branches for spring characteristics
+3 : Number of layers
+[MODULUS OF SUBGRADE REACTION]
+[TABLE]
+DataCount=3
+[COLUMN INDICATION]
+Layer
+Branch
+Modulus of subgrade reaction top
+Modulus of subgrade reaction bottom
+[END OF COLUMN INDICATION]
+[DATA]
+    1 1         100.00000         100.00000
+    2 1         100.00000         100.00000
+    3 1         100.00000         100.00000
+[END OF DATA]
+[END OF TABLE]
+[END OF MODULUS OF SUBGRADE REACTION]
+[END OF MULTILINEAR BRANCHES]
+[END OF SOIL PROFILE FOR SINGLE PILE MODEL]
+[PRESSURES]
+[TABLE]
+DataCount=144
+[COLUMN INDICATION]
+Horizontal pressure
+Pore pressure
+Passive pressure
+Neutral pressure
+Status on branches
+Percentage of mobilisation
+Status character
+[END OF COLUMN INDICATION]
+[DATA]
+   100.00414      0.00000    124.28605      0.00000          110  80 -
+   100.00408      0.44444    124.97171      0.00000          110  80 -
+   100.00402      0.88889    125.65738      0.00000          110  80 -
+   100.00396      1.33333    126.34304      0.00000          110  79 -
+   100.00389      1.77778    127.02871      0.00000          110  79 -
+   100.00383      2.22222    127.71437      0.00000          110  78 -
+   100.00383      2.22222    127.71437      0.00000          110  78 -
+   100.00377      2.66667    128.40004      0.00000          110  78 -
+   100.00371      3.11111    129.08571      0.00000          110  77 -
+   100.00365      3.55556    129.77137      0.00000          110  77 -
+   100.00358      4.00000    130.45704      0.00000          110  77 -
+   100.00352      4.44444    131.14270      0.00000          110  76 -
+   100.00352      4.44444    131.14270      0.00000          110  76 -
+   100.00346      4.88889    131.82837      0.00000          110  76 -
+   100.00340      5.33333    132.51403      0.00000          110  75 -
+   100.00334      5.77778    133.19970      0.00000          110  75 -
+   100.00327      6.22222    133.88536      0.00000          110  75 -
+   100.00321      6.66667    134.57103      0.00000          110  74 -
+   100.00321      6.66667    134.57103      0.00000          110  74 -
+   100.00315      7.11111    135.25669      0.00000          110  74 -
+   100.00309      7.55556    135.94236      0.00000          110  74 -
+   100.00302      8.00000    136.62802      0.00000          110  73 -
+   100.00296      8.44444    137.31369      0.00000          110  73 -
+   100.00290      8.88889    137.99935      0.00000          110  72 -
+   100.00290      8.88889    137.99935      0.00000          110  72 -
+   100.00284      9.33333    138.68502      0.00000          110  72 -
+   100.00278      9.77778    139.37068      0.00000          110  72 -
+   100.00271     10.22222    140.05635      0.00000          110  71 -
+   100.00265     10.66667    140.74201      0.00000          110  71 -
+   100.00259     11.11111    141.42768      0.00000          110  71 -
+   100.00259     11.11111    141.42768      0.00000          110  71 -
+   100.00253     11.55556    142.11334      0.00000          110  70 -
+   100.00246     12.00000    142.79901      0.00000          110  70 -
+   100.00240     12.44444    143.48467      0.00000          110  70 -
+   100.00234     12.88889    144.17034      0.00000          110  69 -
+   100.00228     13.33333    144.85600      0.00000          110  69 -
+   100.00228     13.33333    144.85600      0.00000          110  69 -
+   100.00222     13.77778    145.54167      0.00000          110  69 -
+   100.00215     14.22222    146.22734      0.00000          110  68 -
+   100.00209     14.66667    146.91300      0.00000          110  68 -
+   100.00203     15.11111    147.59867      0.00000          110  68 -
+   100.00197     15.55556    148.28433      0.00000          110  67 -
+   100.00197     15.55556    148.28433      0.00000          110  67 -
+   100.00190     16.00000    148.97000      0.00000          110  67 -
+   100.00184     16.44444    149.65566      0.00000          110  67 -
+   100.00178     16.88889    150.34133      0.00000          110  67 -
+   100.00172     17.33333    151.02699      0.00000          110  66 -
+   100.00166     17.77778    151.71266      0.00000          110  66 -
+   100.00166     17.77778    151.71266      0.00000          110  66 -
+   100.00159     18.22222    152.39832      0.00000          110  66 -
+   100.00153     18.66667    153.08399      0.00000          110  65 -
+   100.00147     19.11111    153.76965      0.00000          110  65 -
+   100.00141     19.55556    154.45532      0.00000          110  65 -
+   100.00134     20.00000    155.14098      0.00000          110  64 -
+   100.00134     20.00000    106.48349      0.00000          110  94 -
+   100.00130     20.33333    110.03294      0.00000          110  91 -
+   100.00125     20.66667    113.58239      0.00000          110  88 -
+   100.00120     21.00000    117.13184      0.00000          110  85 -
+   100.00116     21.33333    120.68129      0.00000          110  83 -
+   100.00111     21.66667    124.23074      0.00000          110  80 -
+   100.00111     21.66667    124.23074      0.00000          110  80 -
+   100.00106     22.00000    127.78019      0.00000          110  78 -
+   100.00101     22.33333    131.32964      0.00000          110  76 -
+   100.00097     22.66667    134.87909      0.00000          110  74 -
+   100.00092     23.00000    138.42854      0.00000          110  72 -
+   100.00087     23.33333    141.97799      0.00000          110  70 -
+   100.00087     23.33333    141.97799      0.00000          110  70 -
+   100.00083     23.66667    145.52744      0.00000          110  69 -
+   100.00078     24.00000    149.07689      0.00000          110  67 -
+   100.00073     24.33333    152.62634      0.00000          110  66 -
+   100.00069     24.66667    156.17579      0.00000          110  64 -
+   100.00064     25.00000    159.72524      0.00000          110  63 -
+   100.00064     25.00000    159.72524      0.00000          110  63 -
+   100.00058     25.40000    163.98457      0.00000          110  61 -
+   100.00052     25.80000    168.24391      0.00000          110  59 -
+   100.00047     26.20000    172.50325      0.00000          110  58 -
+   100.00041     26.60000    176.76259      0.00000          110  57 -
+   100.00035     27.00000    181.02193      0.00000          110  55 -
+   100.00035     27.00000    181.02193      0.00000          110  55 -
+   100.00030     27.40000    185.28127      0.00000          110  54 -
+   100.00024     27.80000    189.54061      0.00000          110  53 -
+   100.00018     28.20000    193.79995      0.00000          110  52 -
+   100.00013     28.60000    198.05929      0.00000          110  50 -
+   100.00007     29.00000    202.31863      0.00000          110  49 -
+   100.00007     29.00000    202.31863      0.00000          110  49 -
+   100.00001     29.40000    206.57797      0.00000          110  48 -
+    99.99996     29.80000    210.83731      0.00000          110  47 -
+    99.99990     30.20000    215.09665      0.00000          110  46 -
+    99.99984     30.60000    219.35599      0.00000          110  46 -
+    99.99979     31.00000    223.61533      0.00000          110  45 -
+    99.99979     31.00000    223.61533      0.00000          110  45 -
+    99.99973     31.40000    227.87467      0.00000          110  44 -
+    99.99967     31.80000    232.13401      0.00000          110  43 -
+    99.99962     32.20000    236.39335      0.00000          110  42 -
+    99.99956     32.60000    240.65269      0.00000          110  42 -
+    99.99950     33.00000    244.91203      0.00000          110  41 -
+    99.99950     33.00000    244.91203      0.00000          110  41 -
+    99.99945     33.40000    249.17137      0.00000          110  40 -
+    99.99939     33.80000    253.43071      0.00000          110  39 -
+    99.99933     34.20000    257.69005      0.00000          110  39 -
+    99.99927     34.60000    261.94939      0.00000          110  38 -
+    99.99922     35.00000    266.20873      0.00000          110  38 -
+    99.99922     35.00000    703.78100      0.00000          110  14 -
+    99.99916     35.42857    705.20004      0.00000          110  14 -
+    99.99910     35.85714    706.61909      0.00000          110  14 -
+    99.99903     36.28571    708.03814      0.00000          110  14 -
+    99.99897     36.71429    709.45719      0.00000          110  14 -
+    99.99891     37.14286    710.87624      0.00000          110  14 -
+    99.99891     37.14286    710.87624      0.00000          110  14 -
+    99.99885     37.57143    712.29528      0.00000          110  14 -
+    99.99879     38.00000    713.71433      0.00000          110  14 -
+    99.99873     38.42857    715.13338      0.00000          110  14 -
+    99.99867     38.85714    716.55243      0.00000          110  14 -
+    99.99861     39.28571    717.97148      0.00000          110  14 -
+    99.99861     39.28571    717.97148      0.00000          110  14 -
+    99.99854     39.71429    719.39053      0.00000          110  14 -
+    99.99848     40.14286    720.80957      0.00000          110  14 -
+    99.99842     40.57143    722.22862      0.00000          110  14 -
+    99.99836     41.00000    723.64767      0.00000          110  14 -
+    99.99830     41.42857    725.06672      0.00000          110  14 -
+    99.99830     41.42857    725.06672      0.00000          110  14 -
+    99.99824     41.85714    726.48577      0.00000          110  14 -
+    99.99818     42.28571    727.90482      0.00000          110  14 -
+    99.99812     42.71429    729.32386      0.00000          110  14 -
+    99.99805     43.14286    730.74291      0.00000          110  14 -
+    99.99799     43.57143    732.16196      0.00000          110  14 -
+    99.99799     43.57143    732.16196      0.00000          110  14 -
+    99.99793     44.00000    733.58101      0.00000          110  14 -
+    99.99787     44.42857    735.00006      0.00000          110  14 -
+    99.99781     44.85714    736.41911      0.00000          110  14 -
+    99.99775     45.28571    737.83815      0.00000          110  14 -
+    99.99769     45.71429    739.25720      0.00000          110  14 -
+    99.99769     45.71429    739.25720      0.00000          110  14 -
+    99.99763     46.14286    740.67625      0.00000          110  14 -
+    99.99756     46.57143    742.09530      0.00000          110  13 -
+    99.99750     47.00000    743.51435      0.00000          110  13 -
+    99.99744     47.42857    744.93339      0.00000          110  13 -
+    99.99738     47.85714    746.35244      0.00000          110  13 -
+    99.99738     47.85714    746.35244      0.00000          110  13 -
+    99.99732     48.28571    747.77149      0.00000          110  13 -
+    99.99726     48.71429    749.19054      0.00000          110  13 -
+    99.99720     49.14286    750.60959      0.00000          110  13 -
+    99.99714     49.57143    752.02864      0.00000          110  13 -
+    99.99707     50.00000    753.44768      0.00000          110  13 -
+[END OF DATA]
+[END OF TABLE]
+[END OF PRESSURES]
+[END OF SIDE]
+[SIDE]
+Leftside
+[CALCULATION METHOD]
+Method Ka,K0,Kp
+[END OF CALCULATION METHOD]
+[WATER LEVEL]
+        0.00
+[END OF WATER LEVEL]
+[SURFACE]
+1 : Number of surface points
+        0.00         0.00
+[END OF SURFACE]
+[SOIL PROFILE FOR SINGLE PILE MODEL]
+New Profile
+[TABLE]
+DataCount=3
+[COLUMN INDICATION]
+Level top layer
+Excess pore top
+Excess pore bottom
+Unit weight dry
+Unit weight saturated
+Cohesion
+Youngs modulus Menard
+Angle of internal friction
+Coeff. of active earth pressure
+Coeff. of neutral earth pressure
+Coeff. of passive earth pressure
+Layer name
+[END OF COLUMN INDICATION]
+[DATA]
+     0.00    0.00    0.00   15.00   15.00         35.38      2000.00   20.00    0.00    0.00    3.09 'Clay 1'
+    -2.00    0.00    0.00   18.00   20.00          0.00      2000.00   32.00    0.00    0.00   10.65 'Sand'
+    -3.50    0.00    0.00   15.00   15.00        104.58      2000.00   25.00    0.00    0.00    6.62 'Clay 2'
+[END OF DATA]
+[END OF TABLE]
+[MULTILINEAR BRANCHES]
+1 : Number of branches for spring characteristics
+3 : Number of layers
+[MODULUS OF SUBGRADE REACTION]
+[TABLE]
+DataCount=3
+[COLUMN INDICATION]
+Layer
+Branch
+Modulus of subgrade reaction top
+Modulus of subgrade reaction bottom
+[END OF COLUMN INDICATION]
+[DATA]
+    1 1         100.00000         100.00000
+    2 1         100.00000         100.00000
+    3 1         100.00000         100.00000
+[END OF DATA]
+[END OF TABLE]
+[END OF MODULUS OF SUBGRADE REACTION]
+[END OF MULTILINEAR BRANCHES]
+[END OF SOIL PROFILE FOR SINGLE PILE MODEL]
+[PRESSURES]
+[TABLE]
+DataCount=144
+[COLUMN INDICATION]
+Horizontal pressure
+Pore pressure
+Passive pressure
+Neutral pressure
+Status on branches
+Percentage of mobilisation
+Status character
+[END OF COLUMN INDICATION]
+[DATA]
+     0.00000      0.00000    124.28605      0.00000            1   0 A
+     0.00000      0.44444    124.97171      0.00000            1   0 A
+     0.00000      0.88889    125.65738      0.00000            1   0 A
+     0.00000      1.33333    126.34304      0.00000            1   0 A
+     0.00000      1.77778    127.02871      0.00000            1   0 A
+     0.00000      2.22222    127.71437      0.00000            1   0 A
+     0.00000      2.22222    127.71437      0.00000            1   0 A
+     0.00000      2.66667    128.40004      0.00000            1   0 A
+     0.00000      3.11111    129.08571      0.00000            1   0 A
+     0.00000      3.55556    129.77137      0.00000            1   0 A
+     0.00000      4.00000    130.45704      0.00000            1   0 A
+     0.00000      4.44444    131.14270      0.00000            1   0 A
+     0.00000      4.44444    131.14270      0.00000            1   0 A
+     0.00000      4.88889    131.82837      0.00000            1   0 A
+     0.00000      5.33333    132.51403      0.00000            1   0 A
+     0.00000      5.77778    133.19970      0.00000            1   0 A
+     0.00000      6.22222    133.88536      0.00000            1   0 A
+     0.00000      6.66667    134.57103      0.00000            1   0 A
+     0.00000      6.66667    134.57103      0.00000            1   0 A
+     0.00000      7.11111    135.25669      0.00000            1   0 A
+     0.00000      7.55556    135.94236      0.00000            1   0 A
+     0.00000      8.00000    136.62802      0.00000            1   0 A
+     0.00000      8.44444    137.31369      0.00000            1   0 A
+     0.00000      8.88889    137.99935      0.00000            1   0 A
+     0.00000      8.88889    137.99935      0.00000            1   0 A
+     0.00000      9.33333    138.68502      0.00000            1   0 A
+     0.00000      9.77778    139.37068      0.00000            1   0 A
+     0.00000     10.22222    140.05635      0.00000            1   0 A
+     0.00000     10.66667    140.74201      0.00000            1   0 A
+     0.00000     11.11111    141.42768      0.00000            1   0 A
+     0.00000     11.11111    141.42768      0.00000            1   0 A
+     0.00000     11.55556    142.11334      0.00000            1   0 A
+     0.00000     12.00000    142.79901      0.00000            1   0 A
+     0.00000     12.44444    143.48467      0.00000            1   0 A
+     0.00000     12.88889    144.17034      0.00000            1   0 A
+     0.00000     13.33333    144.85600      0.00000            1   0 A
+     0.00000     13.33333    144.85600      0.00000            1   0 A
+     0.00000     13.77778    145.54167      0.00000            1   0 A
+     0.00000     14.22222    146.22734      0.00000            1   0 A
+     0.00000     14.66667    146.91300      0.00000            1   0 A
+     0.00000     15.11111    147.59867      0.00000            1   0 A
+     0.00000     15.55556    148.28433      0.00000            1   0 A
+     0.00000     15.55556    148.28433      0.00000            1   0 A
+     0.00000     16.00000    148.97000      0.00000            1   0 A
+     0.00000     16.44444    149.65566      0.00000            1   0 A
+     0.00000     16.88889    150.34133      0.00000            1   0 A
+     0.00000     17.33333    151.02699      0.00000            1   0 A
+     0.00000     17.77778    151.71266      0.00000            1   0 A
+     0.00000     17.77778    151.71266      0.00000            1   0 A
+     0.00000     18.22222    152.39832      0.00000            1   0 A
+     0.00000     18.66667    153.08399      0.00000            1   0 A
+     0.00000     19.11111    153.76965      0.00000            1   0 A
+     0.00000     19.55556    154.45532      0.00000            1   0 A
+     0.00000     20.00000    155.14098      0.00000            1   0 A
+     0.00000     20.00000    106.48349      0.00000            1   0 A
+     0.00000     20.33333    110.03294      0.00000            1   0 A
+     0.00000     20.66667    113.58239      0.00000            1   0 A
+     0.00000     21.00000    117.13184      0.00000            1   0 A
+     0.00000     21.33333    120.68129      0.00000            1   0 A
+     0.00000     21.66667    124.23074      0.00000            1   0 A
+     0.00000     21.66667    124.23074      0.00000            1   0 A
+     0.00000     22.00000    127.78019      0.00000            1   0 A
+     0.00000     22.33333    131.32964      0.00000            1   0 A
+     0.00000     22.66667    134.87909      0.00000            1   0 A
+     0.00000     23.00000    138.42854      0.00000            1   0 A
+     0.00000     23.33333    141.97799      0.00000            1   0 A
+     0.00000     23.33333    141.97799      0.00000            1   0 A
+     0.00000     23.66667    145.52744      0.00000            1   0 A
+     0.00000     24.00000    149.07689      0.00000            1   0 A
+     0.00000     24.33333    152.62634      0.00000            1   0 A
+     0.00000     24.66667    156.17579      0.00000            1   0 A
+     0.00000     25.00000    159.72524      0.00000            1   0 A
+     0.00000     25.00000    159.72524      0.00000            1   0 A
+     0.00000     25.40000    163.98457      0.00000            1   0 A
+     0.00000     25.80000    168.24391      0.00000            1   0 A
+     0.00000     26.20000    172.50325      0.00000            1   0 A
+     0.00000     26.60000    176.76259      0.00000            1   0 A
+     0.00000     27.00000    181.02193      0.00000            1   0 A
+     0.00000     27.00000    181.02193      0.00000            1   0 A
+     0.00000     27.40000    185.28127      0.00000            1   0 A
+     0.00000     27.80000    189.54061      0.00000            1   0 A
+     0.00000     28.20000    193.79995      0.00000            1   0 A
+     0.00000     28.60000    198.05929      0.00000            1   0 A
+     0.00000     29.00000    202.31863      0.00000            1   0 A
+     0.00000     29.00000    202.31863      0.00000            1   0 A
+     0.00000     29.40000    206.57797      0.00000            1   0 A
+     0.00000     29.80000    210.83731      0.00000            1   0 A
+     0.00000     30.20000    215.09665      0.00000            1   0 A
+     0.00000     30.60000    219.35599      0.00000            1   0 A
+     0.00000     31.00000    223.61533      0.00000            1   0 A
+     0.00000     31.00000    223.61533      0.00000            1   0 A
+     0.00000     31.40000    227.87467      0.00000            1   0 A
+     0.00000     31.80000    232.13401      0.00000            1   0 A
+     0.00000     32.20000    236.39335      0.00000            1   0 A
+     0.00000     32.60000    240.65269      0.00000            1   0 A
+     0.00000     33.00000    244.91203      0.00000            1   0 A
+     0.00000     33.00000    244.91203      0.00000            1   0 A
+     0.00000     33.40000    249.17137      0.00000            1   0 A
+     0.00000     33.80000    253.43071      0.00000            1   0 A
+     0.00000     34.20000    257.69005      0.00000            1   0 A
+     0.00000     34.60000    261.94939      0.00000            1   0 A
+     0.00000     35.00000    266.20873      0.00000            1   0 A
+     0.00000     35.00000    703.78100      0.00000            1   0 A
+     0.00000     35.42857    705.20004      0.00000            1   0 A
+     0.00000     35.85714    706.61909      0.00000            1   0 A
+     0.00000     36.28571    708.03814      0.00000            1   0 A
+     0.00000     36.71429    709.45719      0.00000            1   0 A
+     0.00000     37.14286    710.87624      0.00000            1   0 A
+     0.00000     37.14286    710.87624      0.00000            1   0 A
+     0.00000     37.57143    712.29528      0.00000            1   0 A
+     0.00000     38.00000    713.71433      0.00000            1   0 A
+     0.00000     38.42857    715.13338      0.00000            1   0 A
+     0.00000     38.85714    716.55243      0.00000            1   0 A
+     0.00000     39.28571    717.97148      0.00000            1   0 A
+     0.00000     39.28571    717.97148      0.00000            1   0 A
+     0.00000     39.71429    719.39053      0.00000            1   0 A
+     0.00000     40.14286    720.80957      0.00000            1   0 A
+     0.00000     40.57143    722.22862      0.00000            1   0 A
+     0.00000     41.00000    723.64767      0.00000            1   0 A
+     0.00000     41.42857    725.06672      0.00000            1   0 A
+     0.00000     41.42857    725.06672      0.00000            1   0 A
+     0.00000     41.85714    726.48577      0.00000            1   0 A
+     0.00000     42.28571    727.90482      0.00000            1   0 A
+     0.00000     42.71429    729.32386      0.00000            1   0 A
+     0.00000     43.14286    730.74291      0.00000            1   0 A
+     0.00000     43.57143    732.16196      0.00000            1   0 A
+     0.00000     43.57143    732.16196      0.00000            1   0 A
+     0.00000     44.00000    733.58101      0.00000            1   0 A
+     0.00000     44.42857    735.00006      0.00000            1   0 A
+     0.00000     44.85714    736.41911      0.00000            1   0 A
+     0.00000     45.28571    737.83815      0.00000            1   0 A
+     0.00000     45.71429    739.25720      0.00000            1   0 A
+     0.00000     45.71429    739.25720      0.00000            1   0 A
+     0.00000     46.14286    740.67625      0.00000            1   0 A
+     0.00000     46.57143    742.09530      0.00000            1   0 A
+     0.00000     47.00000    743.51435      0.00000            1   0 A
+     0.00000     47.42857    744.93339      0.00000            1   0 A
+     0.00000     47.85714    746.35244      0.00000            1   0 A
+     0.00000     47.85714    746.35244      0.00000            1   0 A
+     0.00000     48.28571    747.77149      0.00000            1   0 A
+     0.00000     48.71429    749.19054      0.00000            1   0 A
+     0.00000     49.14286    750.60959      0.00000            1   0 A
+     0.00000     49.57143    752.02864      0.00000            1   0 A
+     0.00000     50.00000    753.44768      0.00000            1   0 A
+[END OF DATA]
+[END OF TABLE]
+[END OF PRESSURES]
+[END OF SIDE]
+[END OF CONSTRUCTION STAGE]
+[RESUME]
+[TABLE]
+DataCount=1
+[COLUMN INDICATION]
+Moment
+ShearForce
+Displacement
+PercentageMobilizedMoment
+PercentageMobilizedResistance
+StageNumber
+VerificationType
+PartialFactorSet
+RepresentativeFactor
+VerticalBalanceResult
+CalculationStatus
+[END OF COLUMN INDICATION]
+[DATA]
+   187.50027   -150.00312   1000.04143      0.00000     30.26896     1    12     4   1.000 0     0
+[END OF DATA]
+[END OF TABLE]
+[END OF RESUME]
+[WARNINGS]
+[TABLE]
+DataCount=0
+[END OF TABLE]
+[END OF WARNINGS]
+[ERRORS]
+[TABLE]
+DataCount=0
+[END OF TABLE]
+[END OF ERRORS]
+[END OF OUTPUT DATA]
+[END OF DUMPFILE]
