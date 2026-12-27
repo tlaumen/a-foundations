@@ -4,18 +4,10 @@
     fastapi dev rest_api.py          # documentatie op http://127.0.0.1:8000/docs
 """
 from fastapi import FastAPI, HTTPException, UploadFile
-from pydantic import BaseModel
 
 from a_foundations import druk, horizontaal
 
 app = FastAPI(title="Funderingspalen")
-
-
-class Aanvraag(BaseModel):
-    sonderingen: list[druk.Profile]
-    paal: druk.Paal
-    niveau: float
-    opties: druk.Options = druk.Options()
 
 
 @app.post("/sondering")
@@ -28,20 +20,18 @@ def sondering(bestand: UploadFile) -> druk.Cpt:
 
 
 @app.post("/draagkracht")
-def draagkracht(aanvraag: Aanvraag) -> list[druk.Result]:
-    """Draagkracht op een puntniveau, per sondering."""
-    n = len(aanvraag.sonderingen)
+def draagkracht(model: druk.PaalDrukModel) -> list[druk.Result]:
+    """Draagkracht per paal, sondering en puntniveau."""
     try:
-        return [druk.bearing_capacity(s, aanvraag.paal, aanvraag.niveau, aanvraag.opties, n_cpts=n)
-                for s in aanvraag.sonderingen]
+        return model.calculate()
     except ValueError as fout:
         raise HTTPException(422, str(fout)) from fout
 
 
 @app.post("/horizontaal")
-def horizontaal_belast(model: horizontaal.PileModel) -> horizontaal.Result:
+def horizontaal_belast(model: horizontaal.PaalHorizontaalModel) -> horizontaal.Result:
     """Verplaatsing en krachten in een horizontaal belaste paal."""
     try:
-        return horizontaal.solve(model)
+        return model.calculate()
     except ValueError as fout:
         raise HTTPException(422, str(fout)) from fout

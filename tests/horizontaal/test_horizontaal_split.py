@@ -1,14 +1,14 @@
 import numpy as np
 import pytest
 
-from hulp import HorizontalForce, PileModel, PileSection, SoilLayer, solve
+from hulp import HorizontalForce, PaalHorizontaalModel, PileSection, SoilLayer, solve
 
 from a_foundations.horizontaal.grond import spring_properties
 
 
 def model(h=100, **kw):
     clay = SoilLayer(0, 15, 15, 5, 17.5, 5600, **kw)
-    return PileModel(0, [PileSection(-20, 61360, 0.5)],
+    return PaalHorizontaalModel(0, [PileSection(-20, 61360, 0.5)],
                      [clay, SoilLayer(-10, 18, 20, 0, 32.5, 55000)], 0,
                      [HorizontalForce(0, h)], normal_force=500)
 

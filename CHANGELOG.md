@@ -5,6 +5,24 @@ Alle noemenswaardige wijzigingen staan in dit bestand. De opzet volgt
 [Semantic Versioning](https://semver.org/lang/nl/). Zolang de versie met 0 begint, kan de publieke API
 nog veranderen; dat staat dan hier onder "Gewijzigd".
 
+## [0.2.0] - 2026-12-27
+
+### Toegevoegd
+
+- `druk.PaalDrukModel`: alle invoer van een drukpaalberekening bij elkaar, met `calculate()` en
+  `to_geolib()`. De losse functies zoals `bearing_capacity` blijven bestaan.
+- `druk.traject`: een reeks puntniveaus met een vaste stap.
+- `horizontaal.PaalHorizontaalModel.calculate()`, met dezelfde uitkomst als `solve`.
+- `druk.geolib.to_geolib`, en `PaalDrukModel.to_geolib()`: maak een `DFoundationsModel` van d-geolib, om als
+  `.foi` te openen in D-Foundations. Waarden die GEOLib in dat bestand afrondt, meestal op hele
+  centimeters, komen als INFO in de logging.
+
+### Gewijzigd
+
+- `horizontaal.PileModel` heet nu `horizontaal.PaalHorizontaalModel`. De oude naam bestaat niet meer; de
+  velden zijn gelijk gebleven.
+- Het voorbeeld `rest_api.py` neemt voor `/draagkracht` nu een `PaalDrukModel` aan.
+
 ## [0.1.0] - 2026-12-26
 
 Eerste uitgave.

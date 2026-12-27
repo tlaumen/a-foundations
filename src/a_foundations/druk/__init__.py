@@ -20,6 +20,7 @@ from .kern import (
     tip_resistance,
     xi_factors,
 )
+from .model import PaalDrukModel, traject
 from .modellen import (
     SLIP_LAYERS,
     Cpt,
@@ -98,6 +99,7 @@ __all__ = [
     "OpenBuis",
     "OpenStalenBuispaal",
     "Paal",
+    "PaalDrukModel",
     "PrefabHeipaal",
     "Rechthoek",
     "RechthoekMetVoet",
@@ -123,5 +125,6 @@ __all__ = [
     "plot_tables",
     "shaft_resistance",
     "tip_resistance",
+    "traject",
     "xi_factors",
 ]

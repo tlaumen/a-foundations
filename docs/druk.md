@@ -3,6 +3,33 @@
 De voorbeelden gaan verder met `s1`, `paal` en de andere objecten uit de tutorial in de
 [README](../README.md).
 
+## Het model
+
+Een `PaalDrukModel` bevat alle invoer van een berekening:
+
+| Veld | Betekenis |
+|---|---|
+| `profielen` | sonderingen met bodemopbouw (`Profile`); het aantal bepaalt xi3 |
+| `palen` | een of meer [paaltypen](#paaltypen) |
+| `puntniveaus` | paalpuntniveaus in m; `druk.traject(top, bottom, step)` maakt een reeks |
+| `opties` | factoren en belasting, zie [Opties](#opties); mag je weglaten |
+
+`calculate()` geeft een lijst met een `Result` per paal, per sondering en per puntniveau, in die volgorde.
+`to_geolib()` maakt er een [model voor D-Foundations](geolib.md#van-druk-naar-d-foundations) van. Elke
+sondering en elke paal heeft een eigen naam nodig. Reken je maar een deel van de sonderingen door, geef
+xi dan zelf op met `Options(xi=...)`.
+
+Voor een enkele uitkomst is er ook de losse functie `bearing_capacity`:
+
+```python
+r = druk.bearing_capacity(s1, paal, -14.0, n_cpts=2)       # n_cpts: aantal sonderingen voor xi3
+print(f"Rc;net;d {r.rc_net_d:.0f} kN")
+```
+
+```text
+Rc;net;d 443 kN
+```
+
 ## Paaltypen
 
 Maten in m. De factoren alfa_p en alfa_s volgen uit het paaltype.
@@ -127,7 +154,7 @@ opties = druk.Options(
     rigid=True,           # stijve constructie: xi gedeeld door 1,1
     group_area=4.0,       # paalgroep, raster 2 x 2 m: invloedsoppervlak per paal [m2]
 )
-r = druk.bearing_capacity(s1, paal, -14.0, opties, n_cpts=2)
+r = druk.PaalDrukModel(profielen=[s1, s2], palen=[paal], puntniveaus=[-14.0], opties=opties).calculate()[0]
 print(f"Rc;d {r.rc_d:.0f} kN, Fnk;d {r.fnk_d:.0f} kN, Rc;net;d {r.rc_net_d:.0f} kN")
 ```
 

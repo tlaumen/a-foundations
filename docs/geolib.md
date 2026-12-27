@@ -2,8 +2,9 @@
 
     pip install "a-foundations[geolib]"
 
-De adapters lezen een GEOLib-model en rekenen het door zonder D-Foundations of D-Sheet Piling. Invoer
-die de kern niet kent geeft een `UnsupportedModel`, nooit een stil andere som.
+De adapters lezen een GEOLib-model en rekenen het door zonder D-Foundations of D-Sheet Piling. Voor `druk`
+kan het ook [andersom](#van-druk-naar-d-foundations). Invoer die de andere kant niet kent geeft een
+`UnsupportedModel`, nooit een stil andere som.
 
 ## `druk`: DFoundationsModel
 
@@ -48,12 +49,85 @@ met dezelfde toleranties als de kern. Een deel van bm1-6b (10 paaltypen) is voll
 GEOLib-API nagebouwd en geeft dezelfde uitkomsten, ook na wegschrijven en opnieuw inlezen.
 Tutorial-4a en 4b zijn getoetst op het puntniveau dat D-Foundations daar vond.
 
+## Van druk naar D-Foundations
+
+    from a_foundations import druk
+
+    model = druk.PaalDrukModel(profielen=[s1, s2], palen=palen, puntniveaus=[-14.0])
+    model.to_geolib().serialize(Path("berekening.foi"))
+
+Het resultaat is een gewoon `DFoundationsModel`, dat je met GEOLib verder kunt aanvullen. Zonder
+`PaalDrukModel` kan het ook, met `ga.to_geolib([s1, s2], palen, tip_level=-14.0)`, of met `top`, `bottom` en
+`step`. Die functie neemt ook de algemene palen aan die `ga.convert` geeft.
+
+- **Puntniveaus.** D-Foundations kent een vast niveau of een traject met een vaste stap, zoals
+  `druk.traject(-13, -16, 0.5)`. Andere reeksen geven `UnsupportedModel`.
+
+- **Paaltypen** houden hun normtype in D-Foundations, zie [Paaltypen in D-Foundations](#paaltypen-in-d-foundations).
+- **Afronding.** GEOLib schrijft maten, niveaus en factoren met 2 decimalen in het .foi-bestand. Een
+  buis van 508 x 12,5 mm wordt zo 510 x 15 mm. In het model zelf blijven de waarden exact. Wat er in
+  het bestand verandert staat als INFO in de logging `a_foundations.druk`.
+- **Beta** gaat bij palen met een bredere punt altijd als eigen waarde mee, omdat D-Foundations hem
+  soms anders bepaalt.
+- **Stijve constructie.** In het voorontwerp neemt D-Foundations die niet mee in xi. De adapter geeft
+  daarom xi3 / 1,1 als eigen waarde mee, met een INFO-melding.
+- **Per model** kent GEOLib een ontgravingsniveau en een `order`. Verschillen die per profiel, maak dan
+  meer modellen.
+- **Palenplan.** Er staat een paal op (0, 0). Dat is genoeg voor het voorontwerp; vul voor een
+  verificatie het palenplan zelf in.
+- `UnsupportedModel` volgt ook bij `group_area`, `far_edge_distance`, `qc3_reduction` onder 25 %, en
+  `qc_reduction` per laag samen met een berekende reductie door ontgraven.
+
+De tests zetten alle paaltypen om en weer terug, met en zonder .foi-bestand, en eisen dezelfde
+draagkracht. Of D-Foundations zelf hetzelfde uitrekent is daarmee niet getoetst.
+
+De adapter vult voor de normtypen de interne invoerstructuur van GEOLib, omdat de publieke paalklassen
+alleen "user defined" kennen. Een nieuwe versie van GEOLib kan die structuur wijzigen.
+
+### Paaltypen in D-Foundations
+
+GEOLib heeft intern geen aparte klasse per paaltype. Elke paal wordt een `TypesBearingPiles`, met een
+paaltype (`pile_type`) en een vorm (`shape`):
+
+| `druk` | Instelling | Nr. | Paaltype in D-Foundations | Vorm |
+|---|---|---|---|---|
+| `PrefabHeipaal` |  | 0 | `B1_PREFABRICATED_CONCRETE_PILE` | `RECTANGULAR_PILE` |
+| `Vibropaal` | `trekmethode` heiend | 2 | `B2_DRIVEN_CAST_IN_PLACE_PILE_TUBE_BACK_BY_DRIVING` | `ROUND_PILE_WITH_LOST_TIP` |
+| `Vibropaal` | `trekmethode` trillend | 3 | `B3_DRIVEN_CAST_IN_PLACE_PILE_TUBE_BACK_BY_VIBRATION` | `ROUND_PILE_WITH_LOST_TIP` |
+| `Avegaarpaal` |  | 11 | `B7_CONTINUOUS_FLIGHT_AUGER_PILE` | `ROUND_PILE` |
+| `BoorpaalSteunvloeistof` |  | 12 | `B8_BORED_PILE_DRILLING_MUD_UNCASED_BOREHOLE` | `ROUND_PILE` |
+| `BoorpaalMetCasing` |  | 13 | `S7_BORED_PILE_SHELLING_TECH_PERMANENT_CASING` | `ROUND_PILE` |
+| `SchroefpaalInGrondGevormd` | met grout (standaard) | 7 | `B4_SCREW_PILE_CAST_IN_PLACE_WITH_GROUT` | `ROUND_PILE_WITH_LOST_TIP` |
+| `SchroefpaalInGrondGevormd` | `groutinjectie=False` | 6 | `B4_SCREW_PILE_CAST_IN_PLACE_LOST_TIP` | `ROUND_PILE_WITH_LOST_TIP` |
+| `SchroefpaalPrefabElementMetGrout` |  | 7 | `B4_SCREW_PILE_CAST_IN_PLACE_WITH_GROUT` (1) | `ROUND_PILE_WITH_LOST_TIP` |
+| `SchroefpaalPrefabElementZonderGrout` |  | 9 | `S5_PREFABRICATED_SCREW_PILE_WITHOUT_GROUT` | `ROUND_PILE_WITH_LOST_TIP` |
+| `StalenBuispaalMetPunt` |  | 1 | `S1_CLOSED_ENDED_STEEL_PIPE_PILE` | `ROUND_PILE_WITH_LOST_TIP` |
+| `OpenStalenBuispaal` |  | 14 | `S3_OPEN_ENDED_STEEL_PIPE_PILE` | `ROUND_OPEN_ENDED_HOLLOW_PILE` |
+| `StalenProfiel` |  | 10 | `S2_STEEL_SECTION` | `H_SHAPED_PROFILE` |
+| `HoutenPaalRecht` |  | 5 | `H1_STRAIGHT_TIMBER_PILE` | `ROUND_PILE` |
+| `HoutenPaalTaps` |  | 4 | `H2_TAPERED_TIMBER_PILE` | `ROUND_TAPERED_PILE` |
+| `AnkerpaalTypeA` | `afgeperst=True` | 16 | `MA2_MICRO_PILE_DOUBLE_PIPE_EXTORTED` | `ROUND_PILE` |
+| `AnkerpaalTypeA` | `afgeperst=False` | 17 | `MA1_MICRO_PILE_DOUBLE_PIPE_NOT_EXTORTED` | `ROUND_PILE` |
+| `AnkerpaalTypeB` | `afgeperst=True` | 18 | `MB2_MICRO_PILE_SINGLE_PIPE_EXTORTED` | `ROUND_PILE` |
+| `AnkerpaalTypeB` | `afgeperst=False` | 19 | `MB1_MICRO_PILE_SINGLE_PIPE_NOT_EXTORTED` | `ROUND_PILE` |
+| `AnkerpaalTypeC` |  | 20 | `MC_MICRO_PILE_ANCHOR_BORED` | `ROUND_PILE` |
+| `AnkerpaalTypeD` |  | 21 | `MD_MICRO_PILE_ANCHOR_SCREWED` | `ROUND_PILE` |
+| `AnkerpaalTypeE` |  | 22 | `ME_MICRO_PILE_VIBRATED` | `ROUND_PILE` |
+| `EigenPaal` | `trillend=True` | 28 | `USER_DEFINED_VIBRATING` | volgens `geometrie` |
+| `EigenPaal` | `trillend=False` | 29 | `USER_DEFINED_LOW_VIBRATING` | volgens `geometrie` |
+
+(1) D-Foundations kent de prefab schroefpaal met grout alleen als "old", met een andere alfa_p. Daarom
+wordt het type 7, met de factoren die ook `druk` gebruikt.
+
+Geef je een normpaal eigen alfa's, dan wordt het type 28 of 29 (user defined), met de vorm die hij had.
+Kan dat niet zonder andere rekenregels, zoals bij een open stalen buispaal, dan volgt `UnsupportedModel`.
+
 ## `horizontaal`: DSheetPilingModel
 
     from a_foundations.horizontaal import geolib as gh
 
     r = gh.calculate(model)                              # horizontaal.Result
-    invoer = gh.convert(model)                           # alleen omzetten naar PileModel
+    invoer = gh.convert(model)                           # alleen omzetten naar PaalHorizontaalModel
     invoer = gh.read_shi("som.shi")                      # rechtstreeks, zonder GEOLib
     invoer = gh.read_shi("som.shi", k_values={"Klei": 5000, "Zand": (20000, 40000)})
 

@@ -20,8 +20,10 @@ figuur; zonder Rf vervalt dat paneel. De schaal van Rf loopt tot 10 %.
 ### Draagkracht over de diepte
 
 ```python
-resultaten = druk.bearing_capacities(
-    [s1, s2], palen, top=-12.0, bottom=-20.0, step=0.5, options=druk.Options(surcharge=5.0))
+resultaten = druk.PaalDrukModel(
+    profielen=[s1, s2], palen=palen, puntniveaus=druk.traject(-12.0, -20.0, 0.5),
+    opties=druk.Options(surcharge=5.0),
+).calculate()
 print(len(resultaten))
 ```
 
@@ -30,8 +32,7 @@ print(len(resultaten))
 ```
 
 De volgorde is per paal, per sondering en dan van boven naar beneden. Elke paal en sondering heeft een
-eigen naam nodig. xi hoort bij het aantal opgegeven sonderingen; stel `n_cpts` in als je er maar een deel
-van doorrekent.
+eigen naam nodig. De functie `druk.bearing_capacities` doet hetzelfde zonder model.
 
 `druk.plot_capacity(s1, resultaten)` zet het draagvermogen naast het grondprofiel en qc, met een lijn per
 paal. Standaard is dat Rc;cal;max: punt plus schacht, zonder xi en gamma. Met `quantity` kies je

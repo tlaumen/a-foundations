@@ -44,7 +44,7 @@ def test_partial_factors_are_required_and_used():
 
 
 def som(layers, force=80):
-    return h.solve(h.PileModel(
+    return h.solve(h.PaalHorizontaalModel(
         top=0, sections=[h.PileSection(bottom=-15, EI=60000, width=.5)], layers=layers,
         water_level=-1, forces=[h.HorizontalForce(level=0, force=force)]))
 
@@ -184,14 +184,14 @@ def test_manual_section():
 # -------------------------------------------------------------------- model en resultaat
 def test_json_round_trip():
     lay = h.Layer.from_druk(KLEI, cohesion=5, k_top=5600, gamma_phi=1.2, gamma_c=1.5)
-    m = h.PileModel(top=0, water_level=-1, layers=[lay], forces=[h.HorizontalForce(level=0, force=5)],
+    m = h.PaalHorizontaalModel(top=0, water_level=-1, layers=[lay], forces=[h.HorizontalForce(level=0, force=5)],
                     sections=[h.PileSection.from_druk(druk.PrefabHeipaal(name="p", zijde=.4),
                                                       bottom=-15, materiaal=VOL)])
     r = h.solve(m)
-    assert h.PileModel.model_validate_json(m.model_dump_json()) == m
+    assert h.PaalHorizontaalModel.model_validate_json(m.model_dump_json()) == m
     assert h.Result.model_validate_json(r.model_dump_json()) == r
     json.loads(r.model_dump_json(), parse_constant=pytest.fail)
-    assert h.PileModel.model_json_schema() and h.Result.model_json_schema()
+    assert h.PaalHorizontaalModel.model_json_schema() and h.Result.model_json_schema()
     assert r.max_displacement == r.displacement[0] and max(r.mobilisation) <= 1 + 1e-9
 
 
@@ -215,3 +215,12 @@ def test_band_solver_against_numpy():
         assert band.solve(b, rhs) == pytest.approx(np.linalg.solve(band._dense(b), rhs), rel=1e-9)
     with pytest.raises(band.SingularMatrix):
         band.solve(np.zeros((4, 5)), np.ones(5))
+
+
+def test_calculate_is_solve():
+    lay = h.Layer(top=0, gamma_dry=18, gamma_sat=20, phi=30, cohesion=0, k_top=2e4, gamma_phi=1, gamma_c=1)
+    m = h.PaalHorizontaalModel(top=0, water_level=-1, layers=[lay],
+                               forces=[h.HorizontalForce(level=0, force=5)],
+                               sections=[h.PileSection(bottom=-10, EI=2e4, width=.3)])
+    assert m.calculate() == h.solve(m)
+    assert m.calculate(max_layer_thickness=.5) == h.solve(m, max_layer_thickness=.5)

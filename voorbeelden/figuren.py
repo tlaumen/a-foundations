@@ -27,9 +27,11 @@ palen = [druk.PrefabHeipaal(name="Prefab 290", zijde=0.29),
          druk.PrefabHeipaal(name="Prefab 350", zijde=0.35),
          druk.SchroefpaalInGrondGevormd(name="Schroef 460/560", diameter_schacht=0.46,
                                         diameter_punt=0.56)]
-r = druk.bearing_capacities(s1, palen, top=-12.0, bottom=-21.0, step=0.25)
+r = druk.PaalDrukModel(profielen=[s1], palen=palen,
+                       puntniveaus=druk.traject(-12.0, -21.0, 0.25)).calculate()
 bewaar(druk.plot_capacity(s1, r), "druk_draagvermogen")
-kort = druk.bearing_capacities(s1, palen[0], top=-12.0, bottom=-16.0, step=0.5)
+kort = druk.PaalDrukModel(profielen=[s1], palen=palen[:1],
+                          puntniveaus=druk.traject(-12.0, -16.0, 0.5)).calculate()
 bewaar(druk.plot_tables(kort)["Prefab 290", "CPT-01"], "druk_tabel")
 
 # horizontaal belaste paal
@@ -37,9 +39,9 @@ lagen = horizontaal.layers_from_druk(s1, cohesion=[5, 0], k_top=[3_000, 40_000],
                                      k_bottom=[6_000, None], gamma_phi=1.0, gamma_c=1.0)
 sectie = horizontaal.PileSection.from_druk(palen[1], bottom=-15.0,
                                            materiaal=horizontaal.Beton(gescheurd=True))
-model = horizontaal.PileModel(
+model = horizontaal.PaalHorizontaalModel(
     top=-3.5, sections=[sectie], layers=lagen, water_level=s1.phreatic,
     forces=[horizontaal.HorizontalForce(level=-3.5, force=30)], normal_force=400,
     rigid_supports=[horizontaal.RigidSupport(level=-3.5, translation=False, rotation=True)])
 bewaar(horizontaal.plot_stiffness(model, cpt), "horizontaal_stijfheid")
-bewaar(horizontaal.plot_result(model, horizontaal.solve(model)), "horizontaal_resultaat")
+bewaar(horizontaal.plot_result(model, model.calculate()), "horizontaal_resultaat")

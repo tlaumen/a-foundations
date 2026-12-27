@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 
 from .brinch_hansen import brinch_hansen
-from .modellen import PileModel
+from .modellen import PaalHorizontaalModel
 
 
-def layer_coefficients(model: PileModel) -> list[tuple[float, float]]:
+def layer_coefficients(model: PaalHorizontaalModel) -> list[tuple[float, float]]:
     """(Kq, Kc) per laag, bepaald halverwege de laag (zoals D-Sheet Piling)."""
     out = []
     for i, layer in enumerate(model.layers):
@@ -21,7 +21,7 @@ def layer_coefficients(model: PileModel) -> list[tuple[float, float]]:
     return out
 
 
-def effective_stress(model: PileModel, i: int, z: np.ndarray) -> np.ndarray:
+def effective_stress(model: PaalHorizontaalModel, i: int, z: np.ndarray) -> np.ndarray:
     """Verticale effectieve spanning op niveaus z in laag i (nooit negatief)."""
     gw, w = model.gamma_water, model.water_level
     total = np.full_like(z, max(0.0, w - model.surface) * gw)
@@ -37,7 +37,7 @@ def effective_stress(model: PileModel, i: int, z: np.ndarray) -> np.ndarray:
     return np.clip(total - np.clip(w - z, 0, None) * gw - extra, 0, None)
 
 
-def spring_properties(model: PileModel, z: np.ndarray, layer_index: np.ndarray):
+def spring_properties(model: PaalHorizontaalModel, z: np.ndarray, layer_index: np.ndarray):
     """k [kN/m3] en grensspanning p_max [kN/m2]; layer_index -1 = geen grond."""
     k = np.zeros_like(z)
     p_max = np.zeros_like(z)

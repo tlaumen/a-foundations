@@ -15,13 +15,14 @@ def sondering(bestand, bovenkant_zand):
                                  top_positive=bovenkant_zand, bottom_negative=bovenkant_zand)
 
 
-sonderingen = [sondering("sondering_1.gef", -11.0), sondering("sondering_2.gef", -11.0)]
-paal = druk.PrefabHeipaal(name="Prefab 290x290", zijde=0.29)
-opties = druk.Options(rigid=False, surcharge=5.0)
+model = druk.PaalDrukModel(
+    profielen=[sondering("sondering_1.gef", -11.0), sondering("sondering_2.gef", -11.0)],
+    palen=[druk.PrefabHeipaal(name="Prefab 290x290", zijde=0.29)],
+    puntniveaus=[-13.0, -14.0, -15.0],
+    opties=druk.Options(surcharge=5.0),
+)
 
 print(f"{'sond.':8}{'niveau':>8}{'Rb':>8}{'Rs':>8}{'Rc;d':>8}{'Fnk;d':>8}{'Rc;net;d':>10}")
-for s in sonderingen:
-    for niveau in (-13.0, -14.0, -15.0):
-        r = druk.bearing_capacity(s, paal, niveau, opties, n_cpts=len(sonderingen))
-        print(f"{s.name:8}{niveau:8.2f}{r.rb_cal_max:8.0f}{r.rs_cal_max:8.0f}"
-              f"{r.rc_d:8.0f}{r.fnk_d:8.0f}{r.rc_net_d:10.0f}")
+for r in model.calculate():
+    print(f"{r.cpt:8}{r.level:8.2f}{r.rb_cal_max:8.0f}{r.rs_cal_max:8.0f}"
+          f"{r.rc_d:8.0f}{r.fnk_d:8.0f}{r.rc_net_d:10.0f}")

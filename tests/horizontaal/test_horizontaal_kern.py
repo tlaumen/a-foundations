@@ -6,7 +6,7 @@ import pytest
 
 from a_foundations.horizontaal import NumericalError, PileFailure, brinch_hansen
 from a_foundations.horizontaal.grond import effective_stress
-from hulp import (HorizontalForce, Moment, PileModel, PileSection, RigidSupport, SoilLayer,
+from hulp import (HorizontalForce, Moment, PaalHorizontaalModel, PileSection, RigidSupport, SoilLayer,
                   SpringSupport, replace, solve)
 
 STRONG = SoilLayer(0, 20, 20, 1e6, 30, 10000)          # bezwijkt niet
@@ -16,7 +16,7 @@ SAND = SoilLayer(-10, 18, 20, 0, 32.5, 40000)
 
 
 def pile(layers=(CLAY, SAND), length=20.0, ei=60000.0, **kw):
-    return PileModel(0, [PileSection(-length, ei, 0.5)], list(layers), 0, **kw)
+    return PaalHorizontaalModel(0, [PileSection(-length, ei, 0.5)], list(layers), 0, **kw)
 
 
 def test_long_beam_on_elastic_foundation():
@@ -116,7 +116,7 @@ def test_rounding_errors_are_detected():
 def test_effective_stress_by_hand():
     layers = [SoilLayer(0, 17, 20, 0, 30, 1), SoilLayer(-4, 16, 16, 0, 20, 1, pore_top=0,
                                                        pore_bottom=10)]
-    m = PileModel(0, [PileSection(-10, 1, 1)], layers, -1, gamma_water=10)
+    m = PaalHorizontaalModel(0, [PileSection(-10, 1, 1)], layers, -1, gamma_water=10)
     assert effective_stress(m, 0, np.array([-0.5, -1, -4])) == pytest.approx([8.5, 17, 47])
     # onderin: 17 + 60 + 96 - 90 - 10 = 73
     assert effective_stress(m, 1, np.array([-4.0, -10])) == pytest.approx([47, 73])

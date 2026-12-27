@@ -6,7 +6,7 @@ import numpy as np
 
 from . import band as banded
 from .grond import spring_properties
-from .modellen import PileModel, Result, SupportReaction
+from .modellen import PaalHorizontaalModel, Result, SupportReaction
 
 
 class PileFailure(ValueError):
@@ -17,7 +17,7 @@ class NumericalError(ValueError):
     """De uitkomst voldoet niet aan evenwicht door afrondfouten."""
 
 
-def _mesh(model: PileModel, size: float) -> np.ndarray:
+def _mesh(model: PaalHorizontaalModel, size: float) -> np.ndarray:
     fixed = [model.top, model.toe, model.water_level]
     fixed += [s.bottom for s in model.sections] + [lay.top for lay in model.layers]
     fixed += [x.level for x in [*model.forces, *model.moments, *model.rigid_supports,
@@ -45,7 +45,7 @@ def _extreme(a: np.ndarray) -> float:
     return float(a.flat[np.abs(a).argmax()])
 
 
-def solve(model: PileModel, element_size: float = 0.05, max_iterations: int = 200,
+def solve(model: PaalHorizontaalModel, element_size: float = 0.05, max_iterations: int = 200,
           max_layer_thickness: float | None = None) -> Result:
     """Los het model op.
 

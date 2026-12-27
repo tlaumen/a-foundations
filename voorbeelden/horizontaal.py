@@ -15,8 +15,9 @@ for gescheurd in (False, True):
     for kop, steunen in (("vrij", []),
                          ("ingeklemd", [horizontaal.RigidSupport(level=0.0, translation=False,
                                                                  rotation=True)])):
-        r = horizontaal.solve(horizontaal.PileModel(
+        model = horizontaal.PaalHorizontaalModel(
             top=0.0, sections=[sectie], layers=lagen, water_level=-1.0,
-            forces=[horizontaal.HorizontalForce(level=0.0, force=50)], rigid_supports=steunen))
+            forces=[horizontaal.HorizontalForce(level=0.0, force=50)], rigid_supports=steunen)
+        r = model.calculate()
         print(f"{'gescheurd' if gescheurd else 'ongescheurd':14}{kop:12}"
               f"{1000 * r.displacement[0]:12.1f}{abs(r.max_moment):13.1f}")

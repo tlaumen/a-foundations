@@ -146,17 +146,17 @@ def test_api_example(monkeypatch):
     assert r.status_code == 200 and druk.Cpt.model_validate(r.json()) == druk.Cpt.from_file(GEF)
     assert client.post("/sondering", files={"bestand": b"x"}).status_code == 422
 
-    body = dict(sonderingen=[PROFILE.model_dump(mode="json")], paal=PILE.model_dump(mode="json"),
-                niveau=-12)
+    body = druk.PaalDrukModel(profielen=[PROFILE], palen=[PILE],
+                              puntniveaus=[-12]).model_dump(mode="json")
     r = client.post("/draagkracht", json=body)
     assert r.status_code == 200
     assert druk.Result.model_validate(r.json()[0]) == druk.bearing_capacity(PROFILE, PILE, -12)
-    assert client.post("/draagkracht", json=body | {"niveau": -40}).status_code == 422
-    body["paal"]["paaltype"] = "heipaal"
+    assert client.post("/draagkracht", json=body | {"puntniveaus": [-40]}).status_code == 422
+    body["palen"][0]["paaltype"] = "heipaal"
     assert client.post("/draagkracht", json=body).status_code == 422
 
     from a_foundations import horizontaal
-    model = horizontaal.PileModel(
+    model = horizontaal.PaalHorizontaalModel(
         top=0, water_level=-1, forces=[horizontaal.HorizontalForce(level=0, force=20)],
         layers=[horizontaal.Layer.from_druk(SAND, cohesion=0, k_top=2e4, gamma_phi=1, gamma_c=1)],
         sections=[horizontaal.PileSection.from_druk(

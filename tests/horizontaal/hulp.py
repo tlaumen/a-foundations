@@ -31,9 +31,9 @@ def SpringSupport(level, translation=0.0, rotation=0.0):
     return h.SpringSupport(level=level, translation=translation, rotation=rotation)
 
 
-def PileModel(top, sections, layers, water_level, forces=(), moments=(), normal_force=0.0,
+def PaalHorizontaalModel(top, sections, layers, water_level, forces=(), moments=(), normal_force=0.0,
               rigid_supports=(), spring_supports=(), gamma_water=9.81):
-    return h.PileModel(
+    return h.PaalHorizontaalModel(
         top=top, sections=list(sections), layers=list(layers), water_level=water_level,
         forces=list(forces), moments=list(moments), normal_force=normal_force,
         rigid_supports=list(rigid_supports), spring_supports=list(spring_supports),

@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Adapter: reken een `DFoundationsModel` uit d-geolib door met `a_foundations.druk`.
+"""Adapter tussen `a_foundations.druk` en een `DFoundationsModel` uit d-geolib, in twee richtingen.
+
+Een model doorrekenen met de kern:
 
     from geolib.models import DFoundationsModel
     from a_foundations.druk import geolib as ga
@@ -9,22 +11,32 @@
     for r in ga.calculate(model):
         print(r.pile, r.cpt, r.level, r.rc_net_d)
 
-De adapter leest het model alleen; hij verandert niets en start D-Foundations niet. Hij werkt
+Een model maken uit profielen en palen van `druk`, om te openen in D-Foundations:
+
+    model = druk.PaalDrukModel(...).to_geolib()      # of: ga.to_geolib([s1, s2], palen, tip_level=-14.0)
+    model.serialize(Path("berekening.foi"))
+
+Bij het doorrekenen leest de adapter het model alleen; hij verandert niets en start D-Foundations niet. Hij werkt
 met modellen uit een .foi- of .fod-bestand en met modellen die via de API zijn opgebouwd.
 Invoer die de kern niet kent, geeft een `UnsupportedModel`-fout en wordt nooit stil genegeerd.
 """
 from __future__ import annotations
 
+import logging
 import re
 import warnings
-from typing import TYPE_CHECKING, Iterable, Mapping
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any, Iterable, Mapping
 
 from ..basis import UnsupportedModel
 from . import kern, modellen as dp
+from .palen import BasisPaal, SchroefpaalInGrondGevormd
 
 if TYPE_CHECKING:
     from geolib.models import DFoundationsModel
 
+
+logger = logging.getLogger("a_foundations.druk")
 
 # PileType van GEOLib -> paalklasse van de kern
 PILE_TYPES = {
@@ -442,3 +454,264 @@ def calculate(model: DFoundationsModel, *, levels: Iterable[float] | None = None
                 results.append(kern.bearing_capacity(c.profiles[i], pile, level, options,
                                                    n_cpts=len(c.selected_profiles)))
     return results
+
+
+# ----------------------------------------------------------------- van `druk` naar GEOLib
+# paalklasse van de kern -> PileType van GEOLib
+PILE_NUMBERS = {cls: number for number, cls in PILE_TYPES.items()} | {
+    dp.PileClass.SCHROEFPAAL_IN_GROND_GEVORMD: 6,
+    # bestaat in D-Foundations niet met de factoren van B4; type 7 rekent er wel mee
+    dp.PileClass.SCHROEFPAAL_PREFAB_ELEMENT_MET_GROUT: 7,
+    dp.PileClass.EIGEN_TRILLEND: USER_VIBRATING,
+    dp.PileClass.EIGEN_TRILLINGSARM: USER_LOW_VIBRATING,
+}
+SOIL_NAMES = {dp.Soil.GRAVEL: "grind", dp.Soil.SAND: "zand", dp.Soil.LOAM: "leem",
+              dp.Soil.CLAY: "klei", dp.Soil.PEAT: "veen"}
+_STEEL = (dp.PileClass.STALEN_BUISPAAL_MET_PUNT, dp.PileClass.OPEN_STALEN_BUISPAAL,
+          dp.PileClass.STALEN_PROFIEL)
+_TIMBER = (dp.PileClass.HOUTEN_PAAL_RECHT, dp.PileClass.HOUTEN_PAAL_TAPS)
+_BORED = (dp.PileClass.BOORPAAL_STEUNVLOEISTOF, dp.PileClass.BOORPAAL_BLIJVENDE_CASING)
+_FILE_DECIMALS = 2      # GEOLib schrijft vrijwel alle maten, niveaus en factoren zo weg
+
+
+def _log_rounding(name: str, values: Mapping[str, float | None]) -> None:
+    """Meld welke waarden in een .foi-bestand worden afgerond."""
+    changed = [f"{key} {value:.4g} wordt {round(value, _FILE_DECIMALS):.{_FILE_DECIMALS}f}"
+               for key, value in values.items()
+               if value is not None and abs(value - round(value, _FILE_DECIMALS)) > 1e-9]
+    if changed:
+        logger.info("%s: GEOLib rondt af in het .foi-bestand: %s", name, ", ".join(changed))
+
+
+def _as_user_defined(g: dp.GenericPile, order: dp.Order) -> dp.GenericPile:
+    """Paal met een eigen alfa: in D-Foundations kan dat alleen bij een eigen paaltype."""
+    if g.pile_class.custom or (g.alpha_p is None and g.alpha_s is None and g.alpha_s_clay is None):
+        return g
+    prefab = g.pile_class in (*_STEEL, *_TIMBER, dp.PileClass.PREFAB_HEIPAAL)
+    if g.shape is dp.Shape.ROUND_OPEN or (prefab and g.install is dp.Install.VIBRATING) or \
+            order is dp.Order.CPT_BEFORE_AND_AFTER_INSTALL:
+        raise UnsupportedModel(
+            f"{g.name}: met eigen alfa's gelden in D-Foundations andere regels voor dit paaltype; "
+            "gebruik EigenPaal of laat de alfa's weg")
+    logger.info("%s: eigen alfa's, dus in D-Foundations een eigen paaltype (user defined)", g.name)
+    return g.replace(
+        pile_class=(dp.PileClass.EIGEN_TRILLEND if g.pile_class.factors.vibrating
+                    else dp.PileClass.EIGEN_TRILLINGSARM),
+        alpha_p=g.alpha_tip, alpha_s=g.alpha_shaft, ground_formed=g.is_ground_formed,
+        use_pre_2025=False)
+
+
+def _to_pile(pile: BasisPaal | dp.GenericPile, order: dp.Order):
+    from geolib.models.dfoundations.internal import TypesBearingPiles
+
+    original = pile if isinstance(pile, dp.GenericPile) else pile.to_generic()
+    if not original.pile_class.custom and original.ground_formed is not None:
+        raise UnsupportedModel(f"{pile.name}: ground_formed kan alleen bij een eigen paalklasse")
+    g = _as_user_defined(original, order)
+    own = g.pile_class.custom
+    number = PILE_NUMBERS[g.pile_class]
+    if isinstance(pile, SchroefpaalInGrondGevormd) and pile.groutinjectie and not own:
+        number = 7
+
+    S, size = dp.Shape, {}
+    if g.shape in (S.ROUND, S.ROUND_TAPERED):
+        # increase_in_diameter: D-Foundations leest dit als toename van de straal
+        size = dict(diameter=g.d, increase_in_diameter=g.taper)
+    elif g.shape in (S.RECTANGULAR, S.SECTION):
+        size = dict(base_width=g.a, base_length=g.b)
+    elif g.shape in (S.ROUND_ENLARGED, S.ROUND_LOST_TIP, S.ROUND_DRIVEN_BASE):
+        size = dict(base_diameter=g.d, pile_diameter=g.shaft_d, base_height=g.base_height)
+    elif g.shape is S.RECTANGULAR_ENLARGED:
+        size = dict(base_width_v=g.a, base_length_v=g.b, shaft_width=g.shaft_a,
+                    shaft_length=g.shaft_b, base_height=g.base_height)
+    elif g.shape in (S.ROUND_HOLLOW_CLOSED, S.ROUND_OPEN):
+        size = dict(external_diameter=g.d, internal_diameter=g.d_inner)
+    elif g.shape is S.H_PROFILE:
+        size = dict(height_h_shape=g.a, width_h_shape=g.b, thickness_web=g.web,
+                    thickness_flange=g.flange)
+
+    # beta gaat altijd mee bij een bredere punt: D-Foundations bepaalt hem deels anders
+    beta = g.tip_beta() if g.beta is not None or g.shaft_d or g.shaft_a else None
+    if g.qc3_reduction is not None and g.qc3_reduction < 25:
+        raise UnsupportedModel(f"{g.name}: D-Foundations vraagt een qc3_reduction van minstens 25 %")
+    _log_rounding(g.name, size | dict(beta=beta, s=g.s, adhesion=g.adhesion))
+    return TypesBearingPiles(
+        pile_name=g.name, pile_type=number, shape=_number(SHAPES, g.shape), **size,
+        pile_type_for_execution_factor_sand_gravel=USER_DEFINED if own else number,
+        execution_factor_sand_gravel=g.alpha_shaft,
+        pile_type_for_pile_class_factor=USER_DEFINED if own else number,
+        pile_class_factor=g.alpha_tip,
+        pile_type_for_execution_factor_clay_silt_peat=int(g.alpha_s_clay is not None),
+        execution_factor_clay_silt_peat=g.alpha_s_clay or 0.0,
+        # alleen voor zakkingen: lijn 1 verdringend, 2 avegaar, 3 geboord; materiaal van de norm
+        pile_type_for_load_settlement_curve=(
+            1 if g.pile_class is dp.PileClass.AVEGAARPAAL else 2 if g.pile_class in _BORED else 0),
+        material=1 if g.pile_class in _STEEL else 2 if g.pile_class in _TIMBER else 0,
+        elasticity_modulus=2e7,
+        installation_method=_number(INSTALLS, g.install),
+        slip_layer=4 if g.adhesion is not None else 0, characteristic_adhesion=g.adhesion or 0.0,
+        overrule_pile_tip_shape_factor=beta is not None, pile_tip_shape_factor=beta,
+        overrule_pile_tip_cross_section_factors=g.s is not None, pile_tip_cross_section_factor=g.s,
+        use_pre_2025=g.use_pre_2025,
+        user_defined_pile_type_as_prefab=own and not g.is_ground_formed,
+        use_manual_reduction_for_qc=g.qc3_reduction is not None,
+        reduction_percentage_qc=g.qc3_reduction or 25, is_user_defined=True)
+
+
+def _number(table: Mapping[int, Any], value: Any) -> int:
+    return next(number for number, item in table.items() if item is value)
+
+
+def _excavation_level(profiles: Sequence[dp.Profile]) -> float:
+    """Het ene ontgravingsniveau dat een GEOLib-model voor alle profielen heeft."""
+    levels = {p.excavation_level for p in profiles if p.surface < p.layers[0].top}
+    level = levels.pop() if levels else max(p.layers[0].top for p in profiles)
+    if levels or any(p.surface != min(p.layers[0].top, level) for p in profiles):
+        raise UnsupportedModel("GEOLib kent een ontgravingsniveau per model; maak een model per "
+                               "ontgravingsniveau")
+    return level
+
+
+def _to_profile(prof: dp.Profile, tip: float, excavation: float, soils: dict[tuple, str]):
+    from geolib.geometry.one import Point
+    from geolib.models.dfoundations import profiles as gp
+
+    if prof.far_edge_distance is not None:
+        raise UnsupportedModel(f"{prof.name}: far_edge_distance bestaat niet in GEOLib")
+    excavated = prof.surface < prof.layers[0].top
+    manual = any(lay.qc_reduction for lay in prof.layers)
+    if manual and excavated and prof.excavation_reduction:
+        raise UnsupportedModel(f"{prof.name}: qc_reduction per laag en een berekende reductie door "
+                               "ontgraven gaan in D-Foundations niet samen")
+    if manual or (excavated and not prof.excavation_reduction):
+        reduction = 2
+    else:
+        reduction = int(excavated and prof.excavation_method is dp.ExcavationMethod.BEGEMANN)
+    # -1e9 staat voor "geen positieve kleef"; D-Foundations gebruikt daarvoor het puntniveau
+    top_positive = prof.top_positive if prof.top_positive > -1e8 else tip
+    _log_rounding(prof.name, dict(phreatic=prof.phreatic, top_positive=top_positive, ocr=prof.ocr,
+                                  bottom_negative=prof.bottom_negative, tip_level=tip,
+                                  edge_distance=prof.edge_distance if reduction == 1 else None,
+                                  excavation_level=excavation if excavated else None))
+    return gp.Profile(
+        name=prof.name, location=Point(x=0.0, y=0.0), phreatic_level=prof.phreatic,
+        pile_tip_level=tip, overconsolidation_ratio=prof.ocr,
+        top_of_positive_skin_friction=top_positive,
+        bottom_of_negative_skin_friction=prof.bottom_negative,
+        excavation=gp.Excavation(
+            excavation_level=excavation, reduction_of_cone_resistance=reduction,
+            distance_edge_pile_to_excavation_boundary=(
+                prof.edge_distance if reduction == 1 else 0.0)),
+        cpt=gp.CPT(cptname=prof.name, groundlevel=prof.layers[0].top,
+                   measured_data=[dict(z=z, qc=qc) for z, qc in zip(prof.z, prof.qc)],
+                   timeorder_type=_number(ORDERS, prof.order)),
+        layers=[dict(name=f"laag {i}", material=soils[_soil_key(lay)], top_level=lay.top,
+                     reduction_cone_resistance=lay.qc_reduction)
+                for i, lay in enumerate(prof.layers, start=1)])
+
+
+def _soil_key(layer: dp.Layer) -> tuple:
+    return layer.soil, layer.gamma_dry, layer.gamma_sat, layer.phi, layer.d50
+
+
+def to_geolib(profiles: dp.Profile | Sequence[dp.Profile],
+              piles: BasisPaal | dp.GenericPile | Sequence[BasisPaal | dp.GenericPile], *,
+              tip_level: float | None = None, top: float | None = None,
+              bottom: float | None = None, step: float = 0.5,
+              options: dp.Options = dp.Options()) -> DFoundationsModel:
+    """Maak een `DFoundationsModel` (Bearing Piles, voorontwerp) uit profielen en palen van `druk`.
+
+    tip_level           een vast paalpuntniveau voor alle profielen, of:
+    top, bottom, step   een reeks puntniveaus, zoals bij `bearing_capacities`
+
+    Wat GEOLib of D-Foundations niet kent geeft `UnsupportedModel`. Waarden die GEOLib in een
+    .foi-bestand afrondt gaan als INFO naar de logging. Het palenplan bevat een paal op (0, 0);
+    voor een verificatie vul je dat zelf aan.
+    """
+    try:
+        from geolib.models import DFoundationsModel
+        from geolib.models.dfoundations import internal
+        from geolib.models.dfoundations.dfoundations_model import (BearingPilesModel,
+                                                                   CalculationOptions)
+        from geolib.models.dfoundations.internal_soil import Soil
+    except ImportError as error:
+        raise ImportError('hiervoor is d-geolib nodig: pip install "a-foundations[geolib]"') \
+            from error
+
+    profiles = [profiles] if isinstance(profiles, dp.Profile) else list(profiles)
+    piles = [piles] if isinstance(piles, (BasisPaal, dp.GenericPile)) else list(piles)
+    if not profiles or not piles:
+        raise ValueError("geef minstens een profiel en een paal op")
+    for kind, items in (("sondering", profiles), ("paal", piles)):
+        names = [x.name for x in items]
+        if len(set(names)) < len(names) or not all(n.strip() for n in names):
+            raise ValueError(f"elke {kind} moet een eigen naam hebben")
+    fixed = tip_level is not None
+    if fixed == (top is not None and bottom is not None) or (top is None) != (bottom is None):
+        raise ValueError("geef tip_level op, of top en bottom")
+    if not fixed and (bottom > top or not step > 0):
+        raise ValueError("bottom moet onder top liggen en step moet positief zijn")
+    orders = {p.order for p in profiles}
+    if len(orders) > 1:
+        raise UnsupportedModel("GEOLib kent een uitvoeringsvolgorde (order) per model")
+    if options.group_area is not None:
+        raise UnsupportedModel("group_area: in D-Foundations volgt het groepseffect uit het "
+                               "palenplan")
+    if options.depth_rule is not dp.DepthRule.DFOUNDATIONS:
+        raise UnsupportedModel("D-Foundations kent alleen zijn eigen dieptekeuze")
+
+    xi = options.xi
+    if options.rigid:
+        # in het voorontwerp deelt D-Foundations xi niet door 1,1; daarom de waarde zelf
+        xi = (xi or kern.xi_factors(len(profiles))[0]) / 1.1
+        logger.info("xi3 = %.3f opgegeven, omdat D-Foundations de stijve constructie in het "
+                    "voorontwerp niet meeneemt", xi)
+    factors = dict(factor_xi3=xi, factor_gamma_b=options.gamma_b, factor_gamma_s=options.gamma_s,
+                   factor_gamma_fnk=options.gamma_fnk)
+    limits = dict(qbmax=options.qb_max, qcza_low=options.qcza_low, qcza_high=options.qcza_high)
+    _log_rounding("opties", factors | limits)
+    if not fixed:
+        _log_rounding("traject", dict(top=top, bottom=bottom, step=step))
+
+    model = DFoundationsModel()
+    calculation = CalculationOptions(calculationtype=FIXED_LEVELS) if fixed else \
+        CalculationOptions(calculationtype=INDICATION, trajectory_begin=top, trajectory_end=bottom,
+                           trajectory_interval=step)
+    model.set_model(BearingPilesModel(is_rigid=options.rigid, use_pile_group=False), calculation)
+    data = model.input
+    standard = dp.Options()
+    # alleen afwijkende waarden, zodat D-Foundations de rest als "volgens NEN" toont
+    data.calculation_options = internal.CalculationOptions(
+        is_rigid=options.rigid, use_pile_group=False,
+        **{k: v for k, v in (factors | limits).items()
+           if v is not None and v != {"factor_gamma_b": standard.gamma_b,
+                                      "factor_gamma_s": standard.gamma_s, "qbmax": standard.qb_max,
+                                      "qcza_low": standard.qcza_low,
+                                      "qcza_high": standard.qcza_high}.get(k)})
+
+    taken, soils, count = {s.name.lower() for s in data.soil_collection.soil}, {}, {}
+    for lay in (lay for p in profiles for lay in p.layers):
+        key = _soil_key(lay)
+        if key in soils:
+            continue
+        while True:
+            count[lay.soil] = count.get(lay.soil, 0) + 1
+            name = f"{SOIL_NAMES[lay.soil]} {count[lay.soil]}"
+            if name not in taken:
+                break
+        soils[key] = name
+        data.soil_collection.soil.append(Soil(
+            name=name, soilsoiltype=_number(SOILS, lay.soil), soilgamdry=lay.gamma_dry,
+            soilgamwet=lay.gamma_sat, soilphi=lay.phi, soildiameterd50=lay.d50, soilcohesion=0.0))
+
+    level, excavation = tip_level if fixed else bottom, _excavation_level(profiles)
+    for prof in profiles:
+        model.add_profile(_to_profile(prof, level, excavation, soils))
+    for pile in piles:
+        model.bearing_piles.append(_to_pile(pile, profiles[0].order))
+    data.preliminary_design.pile_types = list(range(len(piles)))
+    model.bearing_pile_locations.append(internal.PositionBearingPile(
+        index=1, pile_name="'1'", x_coordinate=0.0, y_coordinate=0.0,
+        pile_head_level=max(p.surface for p in profiles), surcharge=options.surcharge,
+        limit_state_str=0.0, limit_state_service=0.0))
+    return model

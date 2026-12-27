@@ -25,6 +25,9 @@ Avegaarpaal 0.5
 geweigerd: ('avegaarpaal', 'diameter') Field required
 ```
 
+Een hele berekening past in een `druk.PaalDrukModel` of `horizontaal.PaalHorizontaalModel`. Die kun je dus
+rechtstreeks als invoer van een endpoint gebruiken.
+
 Een werkende FastAPI-toepassing voor `druk` en `horizontaal`, met een upload voor sonderingen, staat in
 `voorbeelden/rest_api.py`:
 
@@ -35,4 +38,4 @@ Kan een berekening niet, zoals bij een te korte sondering of bezwijkende grond, 
 `ValueError`. Vang die op en geef er een 4xx-antwoord van.
 
 Een `horizontaal.Result` bevat het hele verloop over de diepte en is daardoor ongeveer 100 kB groot. Een
-grotere `element_size` in `solve` maakt het kleiner.
+grotere `element_size` in `calculate` maakt het kleiner.

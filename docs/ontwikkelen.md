@@ -9,7 +9,7 @@ Zonder d-geolib of FastAPI worden de bijbehorende tests overgeslagen. De codeblo
 | Map | Inhoud |
 |---|---|
 | `src/a_foundations/basis.py` | basismodel en gedeelde fout |
-| `src/a_foundations/druk` | `modellen` (invoer, uitvoer), `palen` (paaltypen), `kern` (rekenregels), `geolib` |
+| `src/a_foundations/druk` | `modellen` (invoer, uitvoer), `palen` (paaltypen), `model` (`PaalDrukModel`), `kern` (rekenregels), `geolib` (beide richtingen) |
 | `src/a_foundations/horizontaal` | `modellen`, `materialen` (EI uit een paal), `grond` (veren), `kern` en `band` (oplosser), `geolib` |
 | `voorbeelden` | losse scripts en voorbeeldsonderingen |
 

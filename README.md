@@ -17,7 +17,7 @@ kPa, volumieke gewichten in kN/m3, krachten in kN en hoeken in graden.
 ## Tutorial `druk`
 
 Een berekening bestaat uit drie stappen: lees de sondering in en voeg de bodemopbouw toe, beschrijf
-de paal, en vraag de draagkracht op een puntniveau.
+de paal, en zet alles bij elkaar in een `PaalDrukModel`.
 
 ### 1. De sondering
 
@@ -71,10 +71,11 @@ in [docs/druk.md](https://github.com/tlaumen/a-foundations/blob/main/docs/druk.m
 paal = druk.PrefabHeipaal(name="Prefab 290x290", zijde=0.29)
 ```
 
-### 3. De draagkracht
+### 3. De berekening
 
 ```python
-r = druk.bearing_capacity(s1, paal, -14.0)
+drukmodel = druk.PaalDrukModel(profielen=[s1], palen=[paal], puntniveaus=[-14.0])
+r = drukmodel.calculate()[0]            # een Result per paal, sondering en puntniveau
 
 print(f"Rb;cal;max {r.rb_cal_max:6.0f} kN")
 print(f"Rs;cal;max {r.rs_cal_max:6.0f} kN")
@@ -102,8 +103,8 @@ Rc;net;d      418 kN
 
 ### Meer sonderingen en puntniveaus
 
-Modellen zijn onveranderlijk; `replace` maakt een gecontroleerde kopie. Geef met `n_cpts` het aantal
-sonderingen op; dat bepaalt xi3. De berekening blijft per sondering.
+Modellen zijn onveranderlijk; `replace` maakt een gecontroleerde kopie. Het aantal sonderingen in het
+model bepaalt xi3. De berekening blijft per sondering.
 
 ```python
 cpt2 = druk.Cpt.from_file("voorbeelden/sondering_2.gef")
@@ -112,27 +113,29 @@ s2 = druk.Profile.from_cpt(
     layers=[klei.replace(top=cpt2.ground_level), zand],
     phreatic=-5.0, top_positive=-11.0, bottom_negative=-11.0,
 )
-sonderingen = [s1, s2]
+drukmodel = drukmodel.replace(profielen=[s1, s2], puntniveaus=[-13.0, -14.0, -15.0])
 
-for niveau in (-13.0, -14.0, -15.0):
-    netto = [druk.bearing_capacity(s, paal, niveau, n_cpts=len(sonderingen)).rc_net_d
-             for s in sonderingen]
-    print(f"{niveau:6.1f} m  " + "  ".join(f"{x:5.0f}" for x in netto) + f"   laagste {min(netto):5.0f}")
+for r in drukmodel.calculate():
+    print(f"{r.pile}  {r.cpt:6}  {r.level:6.1f} m  {r.rc_net_d:5.0f} kN")
 ```
 
 ```text
- -13.0 m    399    183   laagste   183
- -14.0 m    443    278   laagste   278
- -15.0 m    503    464   laagste   464
+Prefab 290x290  CPT-01   -13.0 m    399 kN
+Prefab 290x290  CPT-01   -14.0 m    443 kN
+Prefab 290x290  CPT-01   -15.0 m    503 kN
+Prefab 290x290  108      -13.0 m    183 kN
+Prefab 290x290  108      -14.0 m    278 kN
+Prefab 290x290  108      -15.0 m    464 kN
 ```
 
 ### Tabellen en figuren
 
-`bearing_capacities` rekent een reeks puntniveaus door, voor een of meer palen en sonderingen.
+`druk.traject` maakt een reeks puntniveaus. Een model kan ook meer palen bevatten.
 
 ```python
 palen = [paal, druk.PrefabHeipaal(name="Prefab 350x350", zijde=0.35)]
-resultaten = druk.bearing_capacities(sonderingen, palen, top=-12.0, bottom=-20.0, step=0.5)
+drukmodel = drukmodel.replace(palen=palen, puntniveaus=druk.traject(-12.0, -20.0, 0.5))
+resultaten = drukmodel.calculate()
 
 tabellen = druk.capacity_tables(resultaten)            # polars-tabel per (paal, sondering)
 tabel = tabellen["Prefab 350x350", "CPT-01"]
@@ -154,6 +157,21 @@ fig = druk.plot_capacity(s1, resultaten)               # Rc;cal;max per paal
 ![Draagvermogen per paal over de diepte](https://raw.githubusercontent.com/tlaumen/a-foundations/main/docs/img/druk_draagvermogen.png)
 
 Alles over [tabellen en figuren](https://github.com/tlaumen/a-foundations/blob/main/docs/figuren.md).
+
+### Opslaan en naar D-Foundations
+
+```python
+tekst = drukmodel.model_dump_json()                    # de hele berekening als JSON
+assert druk.PaalDrukModel.model_validate_json(tekst) == drukmodel
+```
+
+Met `pip install "a-foundations[geolib]"` maak je er een bestand voor D-Foundations van:
+
+    from pathlib import Path
+
+    drukmodel.to_geolib().serialize(Path("som.foi"))
+
+Meer daarover in [docs/geolib.md](https://github.com/tlaumen/a-foundations/blob/main/docs/geolib.md#van-druk-naar-d-foundations).
 
 Hierna: [opties, paalgroep, ontgraving en alle paaltypen](https://github.com/tlaumen/a-foundations/blob/main/docs/druk.md).
 
@@ -197,7 +215,7 @@ Zelf invullen kan met
 ### 3. De berekening
 
 ```python
-model = horizontaal.PileModel(
+model = horizontaal.PaalHorizontaalModel(
     top=-4.25,                          # paalkop, hier op maaiveld
     sections=[sectie],
     layers=lagen,
@@ -205,7 +223,7 @@ model = horizontaal.PileModel(
     forces=[horizontaal.HorizontalForce(level=-4.25, force=20)],
     normal_force=300,                   # druk positief, telt mee als tweede-orde-effect
 )
-r = horizontaal.solve(model)
+r = model.calculate()
 
 print(f"verplaatsing kop {1000 * r.displacement[0]:5.1f} mm")
 print(f"grootste moment  {abs(r.max_moment):5.1f} kNm")
@@ -223,7 +241,7 @@ Gescheurd beton geeft meer verplaatsing, ongescheurd meestal meer moment. Reken 
 ```python
 gescheurd = horizontaal.PileSection.from_druk(
     paal, bottom=-14.0, materiaal=horizontaal.Beton(gescheurd=True))
-r2 = horizontaal.solve(model.replace(sections=[gescheurd]))
+r2 = model.replace(sections=[gescheurd]).calculate()
 print(f"{1000 * r2.displacement[0]:.1f} mm en {abs(r2.max_moment):.1f} kNm")
 ```
 
@@ -251,7 +269,7 @@ Hierna: [omzetten van en naar `druk`, materialen, steunpunten en het rekenmodel]
 | Horizontaal belaste palen | [docs/horizontaal.md](https://github.com/tlaumen/a-foundations/blob/main/docs/horizontaal.md) |
 | Tabellen en figuren | [docs/figuren.md](https://github.com/tlaumen/a-foundations/blob/main/docs/figuren.md) |
 | REST API en JSON | [docs/rest-api.md](https://github.com/tlaumen/a-foundations/blob/main/docs/rest-api.md) |
-| Modellen uit d-geolib (D-Foundations, D-Sheet Piling) | [docs/geolib.md](https://github.com/tlaumen/a-foundations/blob/main/docs/geolib.md) |
+| Van en naar d-geolib (D-Foundations, D-Sheet Piling) | [docs/geolib.md](https://github.com/tlaumen/a-foundations/blob/main/docs/geolib.md) |
 | Ontwikkelen en testen | [docs/ontwikkelen.md](https://github.com/tlaumen/a-foundations/blob/main/docs/ontwikkelen.md) |
 | Wijzigingen per versie | [CHANGELOG.md](https://github.com/tlaumen/a-foundations/blob/main/CHANGELOG.md) |
 

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from a_foundations.horizontaal import PileModel as Model
-from hulp import (HorizontalForce, Moment, PileModel, PileSection, RigidSupport, SoilLayer,
+from a_foundations.horizontaal import PaalHorizontaalModel as Model
+from hulp import (HorizontalForce, Moment, PaalHorizontaalModel, PileSection, RigidSupport, SoilLayer,
                   SpringSupport)
 
 DATA = Path(__file__).parent / "benchmarks"
@@ -70,7 +70,7 @@ def read(name, k_factor=1.0):
 
     normal = [v[0] for v in items("NORMAL FORCES")]
     water = float(re.search(r"-?\d+\.\d+", _section(side, "WATER LEVEL"))[0])
-    model = PileModel(
+    model = PaalHorizontaalModel(
         top, sections, layers, water,
         [HorizontalForce(*v[:2]) for v in items("HORIZONTAL LINE LOADS")],
         [Moment(*v[:2]) for v in items("MOMENTS")], sum(normal),

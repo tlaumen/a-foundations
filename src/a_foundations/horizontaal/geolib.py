@@ -4,7 +4,7 @@
     from a_foundations.horizontaal import geolib as gh
 
     r = gh.calculate(model)                  # DSheetPilingModel, zelfgebouwd of ingelezen
-    invoer = gh.convert(model)               # alleen omzetten naar horizontaal.PileModel
+    invoer = gh.convert(model)               # alleen omzetten naar horizontaal.PaalHorizontaalModel
     invoer = gh.read_shi("som.shi")          # rechtstreeks uit het bestand, zonder GEOLib
 
 Een GEOLib-model wordt eerst als .shi-tekst weggeschreven en daarna gelezen. Zo werkt de
@@ -23,14 +23,14 @@ from pathlib import Path
 
 from ..basis import UnsupportedModel
 from . import kern
-from .modellen import (HorizontalForce, Layer, Moment, PileModel, PileSection, Result,
+from .modellen import (HorizontalForce, Layer, Moment, PaalHorizontaalModel, PileSection, Result,
                        RigidSupport, SpringSupport)
 
 KValues = Mapping[str, "float | tuple[float, float]"]
 _GEOLIB_DEFAULT_K = 5.0  # standaardwaarde van k_1_top en k_1_bottom in GEOLib
 
 
-def convert(model, *, k_values: KValues | None = None) -> PileModel:
+def convert(model, *, k_values: KValues | None = None) -> PaalHorizontaalModel:
     """Zet een `geolib.models.dsheetpiling.DSheetPilingModel` om.
 
     `k_values` geeft per grondsoort (naam) een beddingsconstante, als getal of als
@@ -53,7 +53,7 @@ def calculate(model, *, k_values: KValues | None = None, element_size: float = 0
                       max_layer_thickness=max_layer_thickness)
 
 
-def read_shi(path: str | Path, *, k_values: KValues | None = None) -> PileModel:
+def read_shi(path: str | Path, *, k_values: KValues | None = None) -> PaalHorizontaalModel:
     """Lees een .shi-bestand rechtstreeks, zonder GEOLib."""
     return _convert(Path(path).read_text(encoding="cp1252", errors="replace"), k_values)
 
@@ -249,7 +249,7 @@ def _convert(text, k_values):
         normal += values[0]
 
     top, sections = _sections(text)
-    return PileModel(
+    return PaalHorizontaalModel(
         top=top, sections=sections, layers=layers, water_level=water.pop(),
         forces=[HorizontalForce(level=v[0], force=v[1])
                 for v in active("HORIZONTAL LINE LOADS", "Horizontal line loads", 4)],

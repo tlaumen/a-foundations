@@ -131,7 +131,7 @@ def model(**kw):
     base = dict(top=-3.5, layers=layers, water_level=-5,
                 sections=[horizontaal.PileSection(bottom=-15, EI=3e4, width=.35)],
                 forces=[horizontaal.HorizontalForce(level=-3.5, force=30)])
-    return horizontaal.PileModel(**base | kw)
+    return horizontaal.PaalHorizontaalModel(**base | kw)
 
 
 def test_stiffness_figure():

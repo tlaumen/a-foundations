@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from .. import druk
 from .. import figuren as basis
-from .modellen import PileModel, Result
+from .modellen import PaalHorizontaalModel, Result
 
 if TYPE_CHECKING:
     from matplotlib.figure import Figure
@@ -17,14 +17,14 @@ HEIGHT = 7.0            # hoogte van een paneel [inch], bij benadering
 RELEVANT = 0.05         # deel van het grootste uiterste
 
 
-def _ground(model: PileModel, bottom: float, axes, names_at: float) -> None:
+def _ground(model: PaalHorizontaalModel, bottom: float, axes, names_at: float) -> None:
     layers = [(lay.top, lay.name) for lay in model.layers]
     basis.soil_layers(axes[0], layers, bottom, names_at=names_at)
     basis.layer_lines(axes, [top for top, _ in layers if top > bottom])
     basis.water_table(axes, model.water_level)
 
 
-def plot_stiffness(model: PileModel, cpt: druk.Cpt | druk.Profile | None = None) -> Figure:
+def plot_stiffness(model: PaalHorizontaalModel, cpt: druk.Cpt | druk.Profile | None = None) -> Figure:
     """Grondprofiel, qc en de horizontale beddingsconstante k over de diepte.
 
     cpt   sondering voor het paneel met qc; None = zonder dat paneel
@@ -87,7 +87,7 @@ def _sliding_clamp(ax, x: float, level: float, inch: float) -> None:
                     linewidth=0.8, zorder=8)
 
 
-def _supports(ax, model: PileModel, half: float, height: float, inch: float) -> None:
+def _supports(ax, model: PaalHorizontaalModel, half: float, height: float, inch: float) -> None:
     """Steunpunten rechts van de paal, met tekst erbij."""
     side = 0.5 + half
 
@@ -134,7 +134,7 @@ def _supports(ax, model: PileModel, half: float, height: float, inch: float) -> 
             text(s.level, "\n".join(words), 0.175)
 
 
-def _loads(ax, model: PileModel, half: float, inch: float) -> None:
+def _loads(ax, model: PaalHorizontaalModel, half: float, inch: float) -> None:
     """Belasting links van de paal en op de kop; een pijl van de paal af is trek of naar links."""
     side, tail = 0.5 - half, 0.5 - half - 0.24
     arrow = dict(arrowstyle="-|>", color=basis.SERIES[1], linewidth=2, shrinkA=0, shrinkB=0)
@@ -175,7 +175,7 @@ def _extremes(values: list[float], smallest: float) -> list[int]:
             if size > 0 and (size == peak or size >= limit)]
 
 
-def plot_result(model: PileModel, result: Result) -> Figure:
+def plot_result(model: PaalHorizontaalModel, result: Result) -> Figure:
     """Paal met steunpunten en belasting, verplaatsing en moment over de diepte.
 
     Bij de lijnen staan het maximum en het minimum. Het kleinste van die twee vervalt onder 5 % van

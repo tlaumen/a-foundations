@@ -102,7 +102,7 @@ verschuift maar niet draait, maak je met een starre steun op rotatie:
 ```python
 ingeklemd = model.replace(rigid_supports=[
     horizontaal.RigidSupport(level=model.top, translation=False, rotation=True)])
-print(f"{1000 * horizontaal.solve(ingeklemd).displacement[0]:.1f} mm")
+print(f"{1000 * ingeklemd.calculate().displacement[0]:.1f} mm")
 ```
 
 ```text
@@ -136,7 +136,7 @@ Omdat Kq en Kc halverwege de laag worden bepaald, krijgt een dikke toplaag vlak 
 weerstand. Met `max_layer_thickness` splitst de kern lagen op; k en extra waterspanning houden hun
 verloop. Standaard staat dat uit, zoals D-Sheet Piling rekent.
 
-    r = horizontaal.solve(model, max_layer_thickness=0.5)
+    r = model.calculate(max_layer_thickness=0.5)
 
 | 10 m slappe klei, D = 0,5 m, H = 100 kN | u kop | M max |
 |---|---|---|

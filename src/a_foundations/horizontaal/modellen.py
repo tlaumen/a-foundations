@@ -175,7 +175,7 @@ class SpringSupport(Model):
     rotation: float = Field(0.0, ge=0, description="[kNm/rad]")
 
 
-class PileModel(Model):
+class PaalHorizontaalModel(Model):
     """Een horizontaal belaste paal in gelaagde grond."""
     top: float = Field(description="Niveau van de paalkop [m]")
     sections: list[PileSection] = Field(min_length=1, description="Van boven naar beneden")
@@ -226,6 +226,13 @@ class PileModel(Model):
             if level >= s.bottom - 1e-9:
                 return s
         raise ValueError(f"niveau {level} ligt onder de paalpunt")
+
+    def calculate(self, element_size: float = 0.05, max_iterations: int = 200,
+                  max_layer_thickness: float | None = None) -> Result:
+        """Reken het model door; zie `solve`."""
+        from .kern import solve
+
+        return solve(self, element_size, max_iterations, max_layer_thickness)
 
     def split_layers(self, max_thickness: float) -> Self:
         """Kopie waarin lagen dikker dan `max_thickness` in gelijke delen zijn gesplitst.

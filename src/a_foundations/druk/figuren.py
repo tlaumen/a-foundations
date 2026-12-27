@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from .. import figuren as basis
 from .kern import bearing_capacity
+from .model import check_names, traject
 from .modellen import Options, Profile, Result
 from .palen import BasisPaal
 
@@ -28,13 +29,8 @@ def bearing_capacities(profiles: Profile | Sequence[Profile], piles: BasisPaal |
     """
     profiles = [profiles] if isinstance(profiles, Profile) else list(profiles)
     piles = [piles] if isinstance(piles, BasisPaal) else list(piles)
-    for kind, items in (("sondering", profiles), ("paal", piles)):
-        names = [x.name for x in items]
-        if len(set(names)) < len(names):
-            raise ValueError(f"elke {kind} moet een eigen naam hebben")
-    if not step > 0 or bottom > top:
-        raise ValueError("bottom moet onder top liggen en step moet positief zijn")
-    levels = [round(top - i * step, 6) for i in range(int((top - bottom) / step + 1e-9) + 1)]
+    check_names(profiles, piles)
+    levels = traject(top, bottom, step)
     n = len(profiles) if n_cpts is None else n_cpts
     return [bearing_capacity(prof, pile, level, options, n_cpts=n)
             for pile in piles for prof in profiles for level in levels]
