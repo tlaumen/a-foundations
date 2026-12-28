@@ -5,14 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "a-foundations"
 dynamic = ["version"]
-description = "Funderingspalen: draagkracht volgens NEN 9997-1 (Koppejan) en horizontaal belaste palen"
+description = "Funderingspalen: draagkracht volgens NEN 9997-1 (Koppejan) en horizontaal belaste palen; funderingen op staal"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Tom Laumen" }]
 maintainers = [{ name = "ARI.engineer" }]
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
-keywords = ["geotechniek", "funderingen", "drukpalen", "horizontaal belaste palen", "Brinch Hansen", "NEN 9997-1", "Koppejan", "CPT", "GEF", "BRO"]
+keywords = ["geotechniek", "funderingen", "drukpalen", "horizontaal belaste palen", "fundering op staal", "Brinch Hansen", "NEN 9997-1", "Koppejan", "CPT", "GEF", "BRO"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
@@ -46,4 +46,4 @@ include = ["/src", "/tests", "/voorbeelden", "/docs", "/README.md", "/CHANGELOG.
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tests/druk", "tests/horizontaal"]
+pythonpath = ["tests/bearing", "tests/lateral", "tests/shallow"]

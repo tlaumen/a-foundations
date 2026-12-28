@@ -6,7 +6,7 @@ from typing import get_args
 
 import pytest
 
-from a_foundations import druk, horizontaal
+from a_foundations import bearing, lateral, shallow
 
 ROOT = Path(__file__).parents[1]
 README = ROOT / "README.md"
@@ -72,15 +72,15 @@ def test_table_of_pile_types_is_complete():
     """Elke paal staat in de tabel, met al zijn verplichte velden en alleen bestaande velden."""
     text = (ROOT / "docs" / "druk.md").read_text("utf-8")
     rows = dict(re.findall(r"^\| `(\w+)` \| (`.*?) \|", text, re.M))
-    shapes = get_args(druk.EigenPaal.model_fields["geometrie"].annotation)
-    for klasse in (*get_args(get_args(druk.Paal)[0]), *shapes):
-        shown = set(re.findall(r"`(\w+)`", rows[klasse.__name__]))
-        fields = klasse.model_fields
+    shapes = get_args(bearing.CustomPile.model_fields["geometry"].annotation)
+    for strength_class in (*get_args(get_args(bearing.Pile)[0]), *shapes):
+        shown = set(re.findall(r"`(\w+)`", rows[strength_class.__name__]))
+        fields = strength_class.model_fields
         assert {n for n, f in fields.items() if f.is_required()} - {"name"} <= shown
-        assert shown <= set(fields), klasse
+        assert shown <= set(fields), strength_class
 
 
-@pytest.mark.parametrize("module", [druk, horizontaal], ids=lambda m: m.__name__)
+@pytest.mark.parametrize("module", [bearing, lateral, shallow], ids=lambda m: m.__name__)
 def test_public_api_is_complete(module):
     assert all(hasattr(module, name) for name in module.__all__)
     short = module.__name__.split(".")[-1]
@@ -92,7 +92,7 @@ def test_public_api_is_complete(module):
 def test_core_stays_light():
     import subprocess
 
-    code = ("import sys; from a_foundations import druk, horizontaal; "
+    code = ("import sys; from a_foundations import bearing, lateral, shallow; "
             "print([m for m in ('geolib', 'scipy', 'matplotlib') if m in sys.modules])")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "[]"

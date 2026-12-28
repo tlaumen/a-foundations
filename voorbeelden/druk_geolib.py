@@ -1,4 +1,4 @@
-"""Voorbeeld: een D-Foundations-bestand via GEOLib inlezen en met a_foundations.druk doorrekenen.
+"""Voorbeeld: een D-Foundations-bestand via GEOLib inlezen en met a_foundations.bearing doorrekenen.
 
     python druk_geolib.py [bestand.foi]
 """
@@ -7,11 +7,11 @@ from pathlib import Path
 
 from geolib.models import DFoundationsModel
 
-from a_foundations.druk import geolib as ga
+from a_foundations.bearing import geolib as ga
 
-standaard = Path(__file__).parents[1] / "tests" / "druk" / "benchmarks" / "Tutorial-4c.foi"
+default = Path(__file__).parents[1] / "tests" / "bearing" / "benchmarks" / "Tutorial-4c.foi"
 model = DFoundationsModel()
-model.parse(Path(sys.argv[1]) if len(sys.argv) > 1 else standaard)
+model.parse(Path(sys.argv[1]) if len(sys.argv) > 1 else default)
 
 print(f"{'paal':18}{'sond.':10}{'niveau':>8}{'Rb':>8}{'Rs':>8}{'Rc;d':>8}{'Fnk;d':>8}{'Rc;net;d':>10}")
 for r in ga.calculate(model):

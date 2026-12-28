@@ -1,25 +1,25 @@
 """Voorbeeld: twee sonderingen uit GEF-bestanden, een prefab paal 290x290, vaste puntniveaus."""
 from pathlib import Path
 
-from a_foundations import druk
+from a_foundations import bearing
 
-MAP = Path(__file__).parent
+FOLDER = Path(__file__).parent
 
 
-def sondering(bestand, bovenkant_zand):
+def sondering(file, top_sand):
     """De laagopbouw is hier sterk vereenvoudigd: klei op zand."""
-    cpt = druk.Cpt.from_file(MAP / bestand)
-    klei = druk.Layer(top=cpt.ground_level, soil=druk.Soil.CLAY, gamma_dry=15, gamma_sat=15, phi=17.5)
-    zand = druk.Layer(top=bovenkant_zand, soil=druk.Soil.SAND, gamma_dry=18, gamma_sat=20, phi=32.5)
-    return druk.Profile.from_cpt(cpt, layers=[klei, zand], phreatic=-5.0,
-                                 top_positive=bovenkant_zand, bottom_negative=bovenkant_zand)
+    cpt = bearing.Cpt.from_file(FOLDER / file)
+    clay = bearing.Layer(top=cpt.ground_level, soil=bearing.Soil.CLAY, gamma_dry=15, gamma_sat=15, phi=17.5)
+    sand = bearing.Layer(top=top_sand, soil=bearing.Soil.SAND, gamma_dry=18, gamma_sat=20, phi=32.5)
+    return bearing.Profile.from_cpt(cpt, layers=[clay, sand], phreatic=-5.0,
+                                    top_positive=top_sand, bottom_negative=top_sand)
 
 
-model = druk.PaalDrukModel(
-    profielen=[sondering("sondering_1.gef", -11.0), sondering("sondering_2.gef", -11.0)],
-    palen=[druk.PrefabHeipaal(name="Prefab 290x290", zijde=0.29)],
-    puntniveaus=[-13.0, -14.0, -15.0],
-    opties=druk.Options(surcharge=5.0),
+model = bearing.BearingPileModel(
+    profiles=[sondering("sondering_1.gef", -11.0), sondering("sondering_2.gef", -11.0)],
+    piles=[bearing.PrefabHeipaal(name="Prefab 290x290", side=0.29)],
+    tip_levels=[-13.0, -14.0, -15.0],
+    options=bearing.Options(surcharge=5.0),
 )
 
 print(f"{'sond.':8}{'niveau':>8}{'Rb':>8}{'Rs':>8}{'Rc;d':>8}{'Fnk;d':>8}{'Rc;net;d':>10}")

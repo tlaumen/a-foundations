@@ -8,10 +8,14 @@ Zonder d-geolib of FastAPI worden de bijbehorende tests overgeslagen. De codeblo
 
 | Map | Inhoud |
 |---|---|
-| `src/a_foundations/basis.py` | basismodel en gedeelde fout |
-| `src/a_foundations/druk` | `modellen` (invoer, uitvoer), `palen` (paaltypen), `model` (`PaalDrukModel`), `kern` (rekenregels), `geolib` (beide richtingen) |
-| `src/a_foundations/horizontaal` | `modellen`, `materialen` (EI uit een paal), `grond` (veren), `kern` en `band` (oplosser), `geolib` |
+| `src/a_foundations/common.py` | basismodel en gedeelde fout |
+| `src/a_foundations/bearing` | `models` (invoer, uitvoer), `piles` (paaltypen), `model` (`BearingPileModel`), `core` (rekenregels), `geolib` (beide richtingen) |
+| `src/a_foundations/lateral` | `models`, `materials` (EI uit een paal), `soil` (veren), `core` en `band` (oplosser), `geolib` |
+| `src/a_foundations/shallow` | `models` (invoer, uitvoer), `core` (rekenregels), `output` (tekst), `figures` |
 | `voorbeelden` | losse scripts en voorbeeldsonderingen |
+
+Namen, foutmeldingen, logging, commentaar en docstrings in `src` zijn Engels. Nederlands zijn de paaltypen, en
+alles wat de gebruiker als uitvoer ziet: figuren, tabellen, uitdraai, `messages`, `warnings` en `notes`.
 
 Regels met [BM] in de code zijn uit benchmarks afgeleid, niet uit de normtekst.
 

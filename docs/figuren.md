@@ -1,6 +1,6 @@
 # Tabellen en figuren
 
-De voorbeelden gaan verder met `s1`, `cpt`, `resultaten`, `model` en de andere objecten uit de tutorial in
+De voorbeelden gaan verder met `s1`, `cpt`, `results`, `model` en de andere objecten uit de tutorial in
 de [README](../README.md). Figuren vragen `pip install "a-foundations[plot]"`.
 
 Elke functie geeft een matplotlib-`Figure`. Opslaan gaat met `fig.savefig("naam.png")` of `.pdf`, tonen
@@ -11,7 +11,7 @@ hieronder komen uit `voorbeelden/figuren.py`.
 
 ### Sondering en grondprofiel
 
-`druk.plot_profile(s1)` toont qc, het wrijvingsgetal Rf, de grondlagen, de grondwaterstand, de zones met
+`bearing.plot_profile(s1)` toont qc, het wrijvingsgetal Rf, de grondlagen, de grondwaterstand, de zones met
 negatieve en positieve kleef en een ontgraving. Rf komt uit het sondeerbestand en is alleen voor de
 figuur; zonder Rf vervalt dat paneel. De schaal van Rf loopt tot 10 %.
 
@@ -20,11 +20,11 @@ figuur; zonder Rf vervalt dat paneel. De schaal van Rf loopt tot 10 %.
 ### Draagkracht over de diepte
 
 ```python
-resultaten = druk.PaalDrukModel(
-    profielen=[s1, s2], palen=palen, puntniveaus=druk.traject(-12.0, -20.0, 0.5),
-    opties=druk.Options(surcharge=5.0),
+results = bearing.BearingPileModel(
+    profiles=[s1, s2], piles=piles, tip_levels=bearing.level_range(-12.0, -20.0, 0.5),
+    options=bearing.Options(surcharge=5.0),
 ).calculate()
-print(len(resultaten))
+print(len(results))
 ```
 
 ```text
@@ -32,9 +32,9 @@ print(len(resultaten))
 ```
 
 De volgorde is per paal, per sondering en dan van boven naar beneden. Elke paal en sondering heeft een
-eigen naam nodig. De functie `druk.bearing_capacities` doet hetzelfde zonder model.
+eigen naam nodig. De functie `bearing.bearing_capacities` doet hetzelfde zonder model.
 
-`druk.plot_capacity(s1, resultaten)` zet het draagvermogen naast het grondprofiel en qc, met een lijn per
+`bearing.plot_capacity(s1, results)` zet het draagvermogen naast het grondprofiel en qc, met een lijn per
 paal. Standaard is dat Rc;cal;max: punt plus schacht, zonder xi en gamma. Met `quantity` kies je
 `rb_cal_max`, `rs_cal_max`, `rc_d`, `fnk_d` of `rc_net_d`. Een figuur gaat over een sondering en hooguit
 acht palen. Met `bottom` kort je de diepte in.
@@ -43,13 +43,13 @@ acht palen. Met `bottom` kort je de diepte in.
 
 ### Tabellen
 
-`druk.capacity_tables` geeft per (paal, sondering) een polars-tabel met Rb;cal;max, Rs;cal;max, Rc;d,
+`bearing.capacity_tables` geeft per (paal, sondering) een polars-tabel met Rb;cal;max, Rs;cal;max, Rc;d,
 Fnk;d en Rc;net;d in kN.
 
 ```python
-tabel = druk.capacity_tables(resultaten)["Prefab 290x290", "CPT-01"]
-print(tabel.columns)
-print(tabel["Rc;net;d"].round(0).to_list()[-3:])
+table = bearing.capacity_tables(results)["Prefab 290x290", "CPT-01"]
+print(table.columns)
+print(table["Rc;net;d"].round(0).to_list()[-3:])
 ```
 
 ```text
@@ -57,23 +57,27 @@ print(tabel["Rc;net;d"].round(0).to_list()[-3:])
 [837.0, 868.0, 902.0]
 ```
 
-`tabel.write_csv("tabel.csv")` schrijft hem weg. `druk.plot_tables(resultaten)` geeft dezelfde tabellen
+`tabel.write_csv("tabel.csv")` schrijft hem weg. `bearing.plot_tables(results)` geeft dezelfde tabellen
 als figuur, bijvoorbeeld voor een rapport.
 
 ![Tabel met draagkracht over de diepte](img/druk_tabel.png)
+
+## Funderingen op staal
+
+`shallow.plot_model` en `shallow.plot_result`, zie [ondiep.md](ondiep.md#figuren).
 
 ## Horizontaal belaste palen
 
 ### Stijfheid van de grond
 
-`horizontaal.plot_stiffness(model, cpt)` toont het grondprofiel, qc en de beddingsconstante k tot de
+`lateral.plot_stiffness(model, cpt)` toont het grondprofiel, qc en de beddingsconstante k tot de
 paalpunt. Zonder `cpt` vervalt het paneel met qc.
 
 ![Beddingsconstante over de diepte](img/horizontaal_stijfheid.png)
 
 ### Paal, verplaatsing en moment
 
-`horizontaal.plot_result(model, r)` toont de paal in de grond met de belasting links en de steunpunten
+`lateral.plot_result(model, r)` toont de paal in de grond met de belasting links en de steunpunten
 rechts, en daarnaast de verplaatsing en het moment. De normaalkracht is een pijl op de paalkop: omlaag is
 druk, omhoog is trek. De paalbreedte is niet op schaal.
 
@@ -84,5 +88,5 @@ moment staat er als stippellijn bij zodra het moment er in de buurt komt. Waarsc
 
 ![Paal, verplaatsing en moment over de diepte](img/horizontaal_resultaat.png)
 
-De kleur van een laag volgt uit de naam, die `Layer.from_druk` invult met de grondsoort. Een eigen naam
+De kleur van een laag volgt uit de naam, die `Layer.from_bearing` invult met de grondsoort. Een eigen naam
 geeft een grijze laag met die naam.

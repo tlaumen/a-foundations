@@ -5,33 +5,33 @@
 """
 from fastapi import FastAPI, HTTPException, UploadFile
 
-from a_foundations import druk, horizontaal
+from a_foundations import bearing, lateral
 
 app = FastAPI(title="Funderingspalen")
 
 
 @app.post("/sondering")
-def sondering(bestand: UploadFile) -> druk.Cpt:
+def sondering(file: UploadFile) -> bearing.Cpt:
     """Lees een GEF- of BRO-XML-bestand."""
     try:
-        return druk.Cpt.from_file(bestand.file)
-    except ValueError as fout:
-        raise HTTPException(422, str(fout)) from fout
+        return bearing.Cpt.from_file(file.file)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
 
 
 @app.post("/draagkracht")
-def draagkracht(model: druk.PaalDrukModel) -> list[druk.Result]:
+def bearing_capacity(model: bearing.BearingPileModel) -> list[bearing.Result]:
     """Draagkracht per paal, sondering en puntniveau."""
     try:
         return model.calculate()
-    except ValueError as fout:
-        raise HTTPException(422, str(fout)) from fout
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
 
 
 @app.post("/horizontaal")
-def horizontaal_belast(model: horizontaal.PaalHorizontaalModel) -> horizontaal.Result:
+def horizontaal_belast(model: lateral.LateralPileModel) -> lateral.Result:
     """Verplaatsing en krachten in een horizontaal belaste paal."""
     try:
         return model.calculate()
-    except ValueError as fout:
-        raise HTTPException(422, str(fout)) from fout
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
